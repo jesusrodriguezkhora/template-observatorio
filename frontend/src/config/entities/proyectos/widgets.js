@@ -7,7 +7,7 @@ export const widgets = {
         overlineLabel: "ID proyecto",
         title: ["nombre_corto", "nombre"],
         subtitle: "programa",
-        points: { entity: "actuaciones", lon: "longitud", lat: "latitud", label: "id" },
+        points: { entity: "actuaciones", lon: "longitud", lat: "latitud" },
       },
     ],
   },

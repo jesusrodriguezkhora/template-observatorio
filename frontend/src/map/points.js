@@ -1,3 +1,5 @@
+import { getDetailPath } from "../entities/paths";
+
 function toCoordinate(value, min, max) {
   if (value === null || value === undefined || value === "") {
     return null;
@@ -19,6 +21,7 @@ export function getMapPoints(config, rows, displayField) {
       {
         key: String(row.id),
         label: String(row[config.label ?? displayField] ?? ""),
+        path: getDetailPath(config.entity, row.id),
         position: [lat, lon],
         slot: index,
       },

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useNavigate } from "react-router";
 import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { divIcon, latLngBounds } from "leaflet";
@@ -29,6 +30,7 @@ function getPinIcon(color) {
 
 function PointsMap({ points }) {
   const theme = useTheme();
+  const navigate = useNavigate();
 
   const bounds = useMemo(
     () => latLngBounds(points.map((point) => point.position)),
@@ -68,12 +70,13 @@ function PointsMap({ points }) {
       >
         <TileLayer url={CONFIG.tiles.url} attribution={CONFIG.tiles.attribution} />
         {points.map((point, index) => (
-          <Marker key={point.key} position={point.position} icon={icons[index]}>
-            {point.label && (
-              <Tooltip permanent direction="right">
-                {point.label}
-              </Tooltip>
-            )}
+          <Marker
+            key={point.key}
+            position={point.position}
+            icon={icons[index]}
+            eventHandlers={{ click: () => navigate(point.path) }}
+          >
+            {point.label && <Tooltip direction="right">{point.label}</Tooltip>}
           </Marker>
         ))}
       </MapContainer>

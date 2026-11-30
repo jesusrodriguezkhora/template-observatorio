@@ -6,8 +6,8 @@ export const tabs = [
     grids: [
       {
         columns: [
-          { size: 2, widgets: ["cabecera"] },
-          { size: 1, widgets: ["presupuesto"] },
+          { size: 5, widgets: ["cabecera"] },
+          { size: 4, widgets: ["presupuesto"] },
         ],
       },
       {
