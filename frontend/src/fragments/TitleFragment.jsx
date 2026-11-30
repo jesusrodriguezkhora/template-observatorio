@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { WIDGET_CONFIG } from "../config/widgets";
-import ColumnValue from "../columns/ColumnValue";
 import { resolveSlot } from "./slots";
+import TitleText from "./TitleText";
 
 const TITLE_CONFIG = WIDGET_CONFIG.title;
 
@@ -10,8 +10,6 @@ function TitleFragment({ fragment, entity, record, lookups }) {
   const [failedImage, setFailedImage] = useState(null);
 
   const title = resolveSlot(fragment.title, record);
-  const overline = resolveSlot(fragment.overline, record);
-  const subtitle = resolveSlot(fragment.subtitle, record);
   const image = resolveSlot(fragment.image, record);
 
   const imageUrl = image ? record[image.field] : null;
@@ -43,59 +41,12 @@ function TitleFragment({ fragment, entity, record, lookups }) {
           }}
         />
       )}
-      <Box sx={{ minWidth: 0 }}>
-        {overline && (
-          <Typography
-            variant="overline"
-            component="p"
-            sx={{
-              color: TITLE_CONFIG.overlineColor,
-              fontWeight: 600,
-              lineHeight: 1.6,
-            }}
-          >
-            {fragment.overlineLabel && `${fragment.overlineLabel} · `}
-            <ColumnValue
-              def={overline}
-              row={record}
-              entity={entity}
-              lookups={lookups}
-            />
-          </Typography>
-        )}
-        {title && (
-          <Typography
-            component="p"
-            variant={TITLE_CONFIG.titleVariant}
-            sx={{
-              color: TITLE_CONFIG.titleColor,
-              fontWeight: 600,
-              lineHeight: 1.2,
-            }}
-          >
-            <ColumnValue
-              def={title}
-              row={record}
-              entity={entity}
-              lookups={lookups}
-            />
-          </Typography>
-        )}
-        {subtitle && (
-          <Typography
-            variant="body2"
-            component="p"
-            sx={{ mt: 1, color: "text.secondary" }}
-          >
-            <ColumnValue
-              def={subtitle}
-              row={record}
-              entity={entity}
-              lookups={lookups}
-            />
-          </Typography>
-        )}
-      </Box>
+      <TitleText
+        fragment={fragment}
+        entity={entity}
+        record={record}
+        lookups={lookups}
+      />
     </Box>
   );
 }

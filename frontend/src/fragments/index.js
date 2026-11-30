@@ -11,9 +11,13 @@ import ListFragment from "./ListFragment";
 import { isListEmpty, toListValueDef, validateList } from "./listItems";
 import ChartFragment from "./ChartFragment";
 import TimelineFragment from "./TimelineFragment";
+import TitleMapFragment from "./TitleMapFragment";
+import { validatePoints } from "../map/validateMap";
 import { CHART_TYPES } from "../charts";
 
 const TITLE_SLOTS = ["image", "overline", "title", "subtitle"];
+
+const TITLEMAP_SLOTS = ["overline", "title", "subtitle"];
 
 function validateChartFragment(fragment) {
   if (fragment.chart === undefined) {
@@ -49,6 +53,16 @@ export const FRAGMENT_TYPES = Object.freeze({
       TITLE_SLOTS.every((name) => resolveSlot(fragment[name], record) === null),
     validate: (fragment) =>
       TITLE_SLOTS.flatMap((name) => validateSlot(fragment[name], name)),
+  },
+  titlemap: {
+    Fragment: TitleMapFragment,
+    requires: ["title", "points"],
+    valueDefs: (fragment) =>
+      TITLEMAP_SLOTS.flatMap((name) => slotValueDefs(fragment[name])),
+    validate: (fragment) => [
+      ...TITLEMAP_SLOTS.flatMap((name) => validateSlot(fragment[name], name)),
+      ...validatePoints(fragment.points),
+    ],
   },
   keyvalue: {
     Fragment: KeyValueFragment,

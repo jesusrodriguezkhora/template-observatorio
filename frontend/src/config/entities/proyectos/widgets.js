@@ -2,12 +2,12 @@ export const widgets = {
   cabecera: {
     fragments: [
       {
-        type: "title",
-        image: "imagen",
+        type: "titlemap",
         overline: "id",
         overlineLabel: "ID proyecto",
         title: ["nombre_corto", "nombre"],
         subtitle: "programa",
+        points: { entity: "actuaciones", lon: "longitud", lat: "latitud", label: "id" },
       },
     ],
   },
