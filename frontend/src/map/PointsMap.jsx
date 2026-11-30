@@ -66,7 +66,7 @@ function PointsMap({ points }) {
         scrollWheelZoom={false}
         style={{ height: "100%", width: "100%" }}
       >
-        <TileLayer url={CONFIG.tileUrl} attribution={CONFIG.attribution} />
+        <TileLayer url={CONFIG.tiles.url} attribution={CONFIG.tiles.attribution} />
         {points.map((point, index) => (
           <Marker key={point.key} position={point.position} icon={icons[index]}>
             {point.label && (
