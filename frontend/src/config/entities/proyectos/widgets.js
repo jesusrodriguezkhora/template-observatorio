@@ -29,11 +29,28 @@ export const widgets = {
     ],
   },
   presupuesto: {
-    title: "Presupuesto",
     fragments: [
-      { type: "info", subtitle: "Solicitado", field: "presupuesto_solicitado", valueType: "currency" },
-      { type: "info", subtitle: "Concedido", field: "presupuesto_concedido", valueType: "currency" },
-      { type: "info", subtitle: "Ejecución (gasto pagado)", field: "porcentaje_ejecucion", valueType: "percent" },
+      {
+        type: "stats",
+        layout: "column",
+        items: [
+          {
+            label: "Presupuesto concedido",
+            field: "presupuesto_concedido",
+            valueType: "currency",
+            compact: true,
+            description: "Importe de la resolución de concesión",
+            color: "chart.series1",
+          },
+          {
+            label: "Ejecución (gasto pagado)",
+            field: "porcentaje_ejecucion",
+            valueType: "percent",
+            description: "Sobre el presupuesto concedido",
+            color: "chart.series3",
+          },
+        ],
+      },
     ],
   },
   fechas: {

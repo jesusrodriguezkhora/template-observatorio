@@ -13,6 +13,8 @@ import ChartFragment from "./ChartFragment";
 import TimelineFragment from "./TimelineFragment";
 import TitleMapFragment from "./TitleMapFragment";
 import { validatePoints } from "../map/validateMap";
+import StatsFragment from "./StatsFragment";
+import { isStatEmpty, statsValueDefs, validateStats } from "./statsLayout";
 import { CHART_TYPES } from "../charts";
 
 const TITLE_SLOTS = ["image", "overline", "title", "subtitle"];
@@ -63,6 +65,15 @@ export const FRAGMENT_TYPES = Object.freeze({
       ...TITLEMAP_SLOTS.flatMap((name) => validateSlot(fragment[name], name)),
       ...validatePoints(fragment.points),
     ],
+  },
+  stats: {
+    Fragment: StatsFragment,
+    requires: ["items"],
+    valueDefs: (fragment) =>
+      Array.isArray(fragment.items) ? statsValueDefs(fragment.items) : [],
+    isEmpty: (fragment, record) =>
+      fragment.items.every((item) => isStatEmpty(item, record)),
+    validate: validateStats,
   },
   keyvalue: {
     Fragment: KeyValueFragment,

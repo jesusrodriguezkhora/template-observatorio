@@ -27,6 +27,18 @@ export const WIDGET_CONFIG = Object.freeze({
     titleVariant: "h4",
     titleColor: "primary.main",
   },
+  stats: {
+    layout: "grid",
+    color: "primary.main",
+    backgroundTint: "12%",
+    valueMinSize: "1.25rem",
+    valueMaxSize: "2.125rem",
+    valueScale: 18,
+    padding: 2,
+    borderRadius: 2,
+    gap: 1.5,
+    minWidth: 140,
+  },
   grid: {
     gridGap: 3,
     columnGap: 3,

@@ -19,7 +19,14 @@ function Widget({ widget, entity, record, lookups, grow = false }) {
       component={widget.title ? "section" : "div"}
       variant="outlined"
       aria-labelledby={widget.title ? titleId : undefined}
-      sx={{ borderRadius: WIDGET_CONFIG.borderRadius, p: WIDGET_CONFIG.padding, flexGrow: grow ? 1 : 0, container: "widget / inline-size" }}
+      sx={{
+        borderRadius: WIDGET_CONFIG.borderRadius,
+        p: WIDGET_CONFIG.padding,
+        flexGrow: grow ? 1 : 0,
+        container: "widget / inline-size",
+        display: "flex",
+        flexDirection: "column",
+      }}
     >
       {widget.title && (
         <Typography
@@ -31,7 +38,7 @@ function Widget({ widget, entity, record, lookups, grow = false }) {
           {widget.title}
         </Typography>
       )}
-      <Stack spacing={WIDGET_CONFIG.fragmentGap}>
+      <Stack spacing={WIDGET_CONFIG.fragmentGap} sx={{ flexGrow: 1 }}>
         {visibleFragments.map(({ fragment, key }) => {
           const { Fragment } = getFragmentType(fragment.type);
           return (
