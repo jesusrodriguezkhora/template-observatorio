@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     environment: str = "development"
     database_url: str = "sqlite:///data/observatorio.db"
     backup_dir: str = "data/backups"
+    storage_backend: Literal["local"] = "local"
+    storage_dir: str = "data/ficheros"
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
 
     roles: Annotated[list[str], NoDecode] = ["administracion", "gestion", "politico"]

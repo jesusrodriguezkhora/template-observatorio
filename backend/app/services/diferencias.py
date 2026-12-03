@@ -178,6 +178,26 @@ def summarize(diff: Diff) -> dict[str, dict[str, int]]:
     }
 
 
+def describe(diff: Diff) -> dict[str, dict[str, list]]:
+    """El diff con cada alta, baja y cambio, para enseñarlo en la página de carga."""
+    return {
+        sheet: {
+            "altas": [_registro(key) for key in d.added],
+            "bajas": [_registro(key) for key in d.removed],
+            "cambios": [
+                {
+                    "registro": _registro(change.key),
+                    "campo": change.field,
+                    "antes": change.before_text,
+                    "despues": change.after_text,
+                }
+                for change in d.changed
+            ],
+        }
+        for sheet, d in diff.items()
+    }
+
+
 def _text(value: Any, kind: str | None = None) -> str | None:
     if value is None:
         return None

@@ -11,6 +11,7 @@ Uso (desde backend/):
 import argparse
 import getpass
 import sys
+from pathlib import Path
 
 from sqlalchemy import func, select
 
@@ -20,7 +21,7 @@ from app.db import SessionLocal
 from app.excel.checks import validate_masterviews
 from app.excel.mapping import WORKBOOKS
 from app.excel.reader import Issue
-from app.models import Usuario
+from app.models import Importacion, Usuario
 from app.services.copias import backup_database
 from app.services.diferencias import Diff, diff_masterviews
 from app.services.importacion import apply_masterviews
@@ -130,8 +131,10 @@ def import_excel(sources: dict[str, str]) -> int:
     if backup:
         print(f"Copia de seguridad: {backup}")
 
+    fichero = ", ".join(Path(name).name for name in sources.values())
     with SessionLocal() as db:
-        importacion = apply_masterviews(db, result, sources.values())
+        importacion = Importacion(fichero=fichero)
+        apply_masterviews(db, result, importacion)
         db.commit()
         filas = importacion.resumen["filas"]
     for sheet, count in filas.items():

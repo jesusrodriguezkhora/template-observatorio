@@ -6,7 +6,7 @@ transacción. Si algo falla, no queda nada a medias.
 """
 
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -163,12 +163,14 @@ def _insert(session: Session, target, rows: Rows, usuario_id: int | None) -> Non
 def apply_masterviews(
     session: Session,
     result: ReadResult,
-    files: Iterable[str],
+    importacion: Importacion,
     usuario_id: int | None = None,
-) -> Importacion:
+) -> None:
     """Sustituye el contenido por el de las MasterView. No hace commit.
 
-    El resultado tiene que venir de validate_masterviews y sin errores.
+    El resultado tiene que venir de validate_masterviews y sin errores. La
+    importación queda aplicada, con el recuento de filas y de cambios en su
+    resumen, y los cambios guardados en el historial.
     """
     if result.has_errors:
         raise ValueError("No se puede cargar un Excel con errores")
@@ -187,14 +189,13 @@ def apply_masterviews(
 
     recalcular(session)
 
-    importacion = Importacion(
-        fichero=", ".join(Path(name).name for name in files),
-        estado="aplicada",
-        resumen={"filas": counts, "cambios": summarize(diff)},
-        creada_por=usuario_id,
-        aplicada_en=datetime.now(UTC),
-    )
+    importacion.estado = "aplicada"
+    importacion.aplicada_en = datetime.now(UTC)
+    importacion.resumen = {
+        **(importacion.resumen or {}),
+        "filas": counts,
+        "cambios": summarize(diff),
+    }
     session.add(importacion)
     session.flush()
     record_changes(session, diff, importacion.id, usuario_id)
-    return importacion
