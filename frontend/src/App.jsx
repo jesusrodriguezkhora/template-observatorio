@@ -15,6 +15,9 @@ import PasswordResetPage from "./login/PasswordResetPage";
 import EntityBrowser from "./components/entity/EntityBrowser";
 import EntityDetail from "./components/entity/EntityDetail";
 import PasswordResetConfirmPage from "./login/PasswordResetConfirmPage";
+import RequireRole from "./auth/RequireRole";
+import CargaPage from "./carga/CargaPage";
+import { CARGA_CONFIG } from "./config/carga";
 
 const allEntities = getAllEntities();
 const browsableEntities = allEntities.filter((entity) => entity.browser);
@@ -50,6 +53,17 @@ function App() {
                 }
               />
             ))}
+            <Route
+              path={CARGA_CONFIG.path}
+              element={
+                <RequireRole
+                  roles={CARGA_CONFIG.roles}
+                  fallback={<Navigate to={HOME_PATH} replace />}
+                >
+                  <CargaPage />
+                </RequireRole>
+              }
+            />
             <Route path="*" element={<h1>Página no encontrada</h1>} />
           </Route>
         </Route>

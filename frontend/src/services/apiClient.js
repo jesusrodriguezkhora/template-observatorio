@@ -21,16 +21,27 @@ async function readDetail(response) {
   }
 }
 
+function encodeBody(body) {
+  if (body === undefined) {
+    return { headers: {}, payload: undefined };
+  }
+  if (body instanceof FormData) {
+    // El navegador pone el Content-Type con el separador de las partes.
+    return { headers: {}, payload: body };
+  }
+  return {
+    headers: { "Content-Type": "application/json" },
+    payload: JSON.stringify(body),
+  };
+}
+
 export async function apiRequest(path, { method = "GET", params, body } = {}) {
-  const hasBody = body !== undefined;
+  const { headers, payload } = encodeBody(body);
   const response = await fetch(buildUrl(path, params), {
     method,
     credentials: "include",
-    headers: {
-      Accept: "application/json",
-      ...(hasBody && { "Content-Type": "application/json" }),
-    },
-    body: hasBody ? JSON.stringify(body) : undefined,
+    headers: { Accept: "application/json", ...headers },
+    body: payload,
   });
 
   if (!response.ok) {

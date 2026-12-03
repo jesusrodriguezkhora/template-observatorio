@@ -1,7 +1,6 @@
-from datetime import datetime
 from typing import Any
 
-from app.schemas.types import ApiModel
+from app.schemas.types import ApiModel, UtcDatetime
 
 
 class ImportacionOut(ApiModel):
@@ -9,8 +8,8 @@ class ImportacionOut(ApiModel):
     fichero: str
     estado: str
     creada_por: int | None
-    creada_en: datetime
-    aplicada_en: datetime | None
+    creada_en: UtcDatetime
+    aplicada_en: UtcDatetime | None
 
 
 class ImportacionDetalleOut(ImportacionOut):

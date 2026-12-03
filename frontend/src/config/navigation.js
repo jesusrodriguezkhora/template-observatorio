@@ -1,4 +1,5 @@
 import { ROLES } from "./roles";
+import { CARGA_CONFIG } from "./carga";
 
 export const HOME_PATH = "/proyectos";
 export const LOGIN_PATH = "/login";
@@ -12,4 +13,5 @@ export const NAV_ITEMS = Object.freeze([
   { key: "actuaciones", label: "Actuaciones", path: "/actuaciones", enabled: true },
   { key: "instrumentos", label: "Instrumentos Jurídicos", path: "/instrumentos", enabled: true },
   { key: "indicadores", label: "Indicadores", path: "/indicadores", enabled: false, roles: [ROLES.ADMINISTRACION] },
+  { key: "carga", label: CARGA_CONFIG.title, path: CARGA_CONFIG.path, enabled: true, roles: CARGA_CONFIG.roles },
 ]);
