@@ -6,138 +6,98 @@ Uso (desde backend/, con la base de datos ya migrada):
 
 import sys
 from datetime import date
-from decimal import Decimal
 
 from sqlalchemy import func, select
 
 from app.config import get_settings
 from app.db import SessionLocal
-from app.models import Area, ObjetivoProyecto, Proyecto, Subtema, Tema
+from app.models import (
+    Aue,
+    Convocatoria,
+    DocumentoProyecto,
+    HitoProyecto,
+    ObjetivoProyecto,
+    Proyecto,
+    Subtema,
+    Tema,
+)
 
-
-def cents(euros: str) -> int:
-    return int(Decimal(euros) * 100)
-
-
-AREAS = [
-    Area(
-        id="A1",
-        nombre="Área de Urbanismo",
-        responsable="Jefatura del Servicio de Urbanismo",
-    ),
-    Area(
-        id="A2",
-        nombre="Área de Movilidad",
-        responsable="Jefatura del Servicio de Movilidad",
-    ),
-    Area(
-        id="A3",
-        nombre="Área de Innovación",
-        responsable="Dirección de Sistemas de Información",
-    ),
-]
+CONVOCATORIAS = [Convocatoria(id="Orden HAC/1072/2024")]
 
 TEMAS = [
-    Tema(id="T1", nombre="Cultura", color_fondo="#FCE4EC", color_texto="#AD1457"),
-    Tema(id="T2", nombre="Medioambiente", color_fondo="#E8F5E9", color_texto="#2E7D32"),
-    Tema(id="T3", nombre="Clima", color_fondo="#E0F7FA", color_texto="#00838F"),
-    Tema(id="T4", nombre="Movilidad", color_fondo="#FFF3E0", color_texto="#E65100"),
-    Tema(id="T5", nombre="Social", color_fondo="#F3E5F5", color_texto="#6A1B9A"),
-    Tema(id="T6", nombre="Digitalización", color_fondo="#E8EAF6", color_texto="#283593"),
-    Tema(id="T7", nombre="Economía", color_fondo="#FFFDE7", color_texto="#827717"),
-    Tema(id="T8", nombre="Educación", color_fondo="#FBE9E7", color_texto="#BF360C"),
+    Tema(id="1", titulo="Medioambiente", color1="#E8F5E9", color2="#2E7D32"),
+    Tema(id="2", titulo="Cultura", color1="#FCE4EC", color2="#AD1457"),
+    Tema(id="3", titulo="Movilidad", color1="#FFF3E0", color2="#E65100"),
 ]
 
 SUBTEMAS = [
-    Subtema(
-        id="S1",
-        tema_id="T5",
-        nombre="Participación ciudadana",
-        color_fondo="#6A3FB5",
-        color_texto="#FFFFFF",
-    ),
-    Subtema(
-        id="S2",
-        tema_id="T7",
-        nombre="Economía azul",
-        color_fondo="#0D47A1",
-        color_texto="#FFFFFF",
-    ),
+    Subtema(id="1", id_tema="1", titulo="Infraestructura verde"),
+    Subtema(id="2", id_tema="2", titulo="Patrimonio cultural"),
+    Subtema(id="3", id_tema="3", titulo="Movilidad activa (bici y peatón)"),
+]
+
+AUE = [
+    Aue(id="OE1", descripcion="Ordenar el territorio y hacer un uso racional del suelo"),
+    Aue(id="OE3", descripcion="Prevenir y reducir los efectos del cambio climático"),
+    Aue(id="OE5", descripcion="Favorecer la proximidad y la movilidad sostenible"),
 ]
 
 
 def objetivos(*descripciones: str) -> list[ObjetivoProyecto]:
     return [
-        ObjetivoProyecto(id=f"OE{orden}", descripcion=texto, orden=orden)
+        ObjetivoProyecto(orden=orden, descripcion=texto)
         for orden, texto in enumerate(descripciones, start=1)
     ]
 
 
 PROYECTOS = [
     Proyecto(
-        id="P1",
-        nombre="Rehabilitación del casco histórico",
-        nombre_corto="Casco histórico",
-        programa="Programa de Fondos Europeos 2021-2027",
-        descripcion=(
-            "Recuperación del espacio público y del patrimonio edificado del casco "
-            "histórico, priorizando la movilidad peatonal y la conservación de "
-            "fachadas protegidas."
-        ),
-        area_id="A1",
+        id="PAI",
+        nombre="Plan de Actuación Integrado de ejemplo",
+        nombre_corto="PAI de ejemplo",
+        programa="FEDER Plurirregional de España 2021-2027",
+        tipo_proyecto="PAI",
+        es_pai=True,
+        descripcion="Plan de ejemplo con varias actuaciones en barrios vulnerables.",
+        area_coordinadora="Área de Fondos Europeos",
+        convocatoria="Orden HAC/1072/2024",
         porcentaje_cofinanciacion=60,
-        presupuesto_solicitado=cents("19633507.15"),
-        presupuesto_concedido=cents("14270696.01"),
-        feder_concedido=cents("8562417.61"),
-        presupuesto_adjudicado=cents("870000"),
-        presupuesto_ejecutado=cents("337974.76"),
-        presupuesto_declarado=cents("0"),
-        pendiente_justificar=cents("14270696.01"),
         iva_financiable=True,
         fecha_inicio=date(2026, 1, 16),
         fecha_fin=date(2030, 12, 31),
+        fecha_resolucion=date(2026, 1, 16),
+        enlace_resolucion="https://www.boe.es/",
         objetivos=objetivos(
-            "Recuperar el espacio público del casco histórico para el peatón.",
-            "Conservar y poner en valor el patrimonio edificado protegido.",
+            "Impulsar la resiliencia climática mediante infraestructura verde.",
+            "Favorecer la diversificación económica del turismo.",
         ),
+        hitos=[
+            HitoProyecto(
+                titulo="Hito de gasto",
+                fecha_fin=date(2027, 3, 31),
+                descripcion="70 % del gasto seleccionado y 20 % de la ayuda justificada.",
+            )
+        ],
+        documentos=[
+            DocumentoProyecto(
+                titulo="Plan de Actuación Integrado",
+                enlace="https://example.org/pai.pdf",
+            )
+        ],
     ),
     Proyecto(
-        id="P2",
+        id="MOV",
         nombre="Plan de movilidad sostenible",
-        programa="Programa de Fondos Europeos 2021-2027",
-        descripcion=(
-            "Conjunto de actuaciones para reducir el uso del vehículo privado "
-            "mediante transporte público, carriles bici y aparcamientos disuasorios."
-        ),
-        area_id="A2",
-        porcentaje_cofinanciacion=60,
-        presupuesto_solicitado=cents("8500000"),
-        presupuesto_concedido=cents("6120000.50"),
-        feder_concedido=cents("3672000.30"),
-        presupuesto_adjudicado=cents("2100000"),
-        presupuesto_ejecutado=cents("1250000"),
-        presupuesto_declarado=cents("450000"),
-        pendiente_justificar=cents("5320000.50"),
+        programa="Fondos propios",
+        tipo_proyecto="Plan municipal",
+        es_pai=False,
+        descripcion="Actuaciones para reducir el uso del vehículo privado.",
+        area_coordinadora="Área de Movilidad",
+        convocatoria="Orden HAC/1072/2024",
+        porcentaje_cofinanciacion=0,
         iva_financiable=False,
         fecha_inicio=date(2026, 3, 1),
         fecha_fin=date(2029, 6, 30),
-        objetivos=objetivos(
-            "Reducir el uso del vehículo privado en los desplazamientos diarios.",
-            "Conectar los barrios periféricos con transporte público y carril bici.",
-            "Facilitar la intermodalidad mediante aparcamientos disuasorios.",
-        ),
-    ),
-    Proyecto(
-        id="P3",
-        nombre="Digitalización de servicios municipales",
-        nombre_corto="Ciudad digital",
-        programa="Programa de Fondos Europeos 2021-2027",
-        descripcion="Pendiente de redactar.",
-        area_id="A3",
-        presupuesto_solicitado=cents("2400000"),
-        iva_financiable=False,
-        fecha_inicio=date(2027, 1, 1),
-        fecha_fin=date(2029, 12, 31),
     ),
 ]
 
@@ -151,12 +111,14 @@ def main() -> int:
         if session.scalar(select(func.count()).select_from(Proyecto)):
             print("La base de datos ya tiene datos; no se carga nada.")
             return 1
-        session.add_all([*AREAS, *TEMAS, *SUBTEMAS, *PROYECTOS])
+        session.add_all([*CONVOCATORIAS, *TEMAS, *AUE])
+        session.flush()
+        session.add_all([*SUBTEMAS, *PROYECTOS])
         session.commit()
 
     print(
-        f"Cargados: {len(AREAS)} áreas, {len(TEMAS)} temas, "
-        f"{len(SUBTEMAS)} subtemas y {len(PROYECTOS)} proyectos."
+        f"Cargados: {len(CONVOCATORIAS)} convocatoria, {len(TEMAS)} temas, "
+        f"{len(SUBTEMAS)} subtemas, {len(AUE)} AUE y {len(PROYECTOS)} proyectos."
     )
     return 0
 

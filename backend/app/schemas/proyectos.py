@@ -1,14 +1,24 @@
 from datetime import date
 
-from pydantic import Field, computed_field
-
 from app.schemas.types import ApiModel, Euros
 
 
 class ObjetivoProyectoOut(ApiModel):
-    id: str
-    descripcion: str
     orden: int
+    descripcion: str
+
+
+class HitoProyectoOut(ApiModel):
+    id: int
+    titulo: str
+    fecha_fin: date
+    descripcion: str
+
+
+class DocumentoProyectoOut(ApiModel):
+    id: int
+    titulo: str
+    enlace: str | None
 
 
 class ProyectoOut(ApiModel):
@@ -16,30 +26,30 @@ class ProyectoOut(ApiModel):
     nombre: str
     nombre_corto: str | None
     programa: str
+    tipo_proyecto: str
+    es_pai: bool
     descripcion: str
-    area: str | None = Field(validation_alias="area_id")
-    convocatoria: str | None
-    porcentaje_cofinanciacion: float | None
-    presupuesto_solicitado: Euros
-    presupuesto_concedido: Euros
-    feder_concedido: Euros
-    presupuesto_adjudicado: Euros
-    presupuesto_ejecutado: Euros
-    presupuesto_declarado: Euros
-    pendiente_justificar: Euros
+    area_coordinadora: str
+    convocatoria: str
+    porcentaje_cofinanciacion: float
     iva_financiable: bool
     fecha_inicio: date
     fecha_fin: date
     fecha_resolucion: date | None
-
-    @computed_field
-    @property
-    def porcentaje_ejecucion(self) -> float | None:
-        if not self.presupuesto_concedido or self.presupuesto_ejecutado is None:
-            return None
-        ratio = self.presupuesto_ejecutado / self.presupuesto_concedido * 100
-        return round(ratio, 2)
+    enlace_resolucion: str | None
+    n_actuaciones: int
+    n_iijj: int
+    presupuesto_solicitado: Euros
+    presupuesto_concedido: Euros
+    feder_solicitado: Euros
+    feder_concedido: Euros
+    presupuesto_adjudicado: Euros
+    presupuesto_ejecutado: Euros
+    pendiente_justificar: Euros
+    porcentaje_ejecucion: float
 
 
 class ProyectoDetalleOut(ProyectoOut):
     objetivos: list[ObjetivoProyectoOut]
+    hitos: list[HitoProyectoOut]
+    documentos: list[DocumentoProyectoOut]

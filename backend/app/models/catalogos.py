@@ -1,5 +1,5 @@
 from sqlalchemy import ForeignKey, String
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, ControlColumns, hex_color, max_length
 
@@ -7,46 +7,102 @@ from app.models.base import Base, ControlColumns, hex_color, max_length
 class Tema(ControlColumns, Base):
     __tablename__ = "temas"
     __table_args__ = (
-        max_length("id", 5),
-        max_length("nombre", 60),
-        hex_color("color_fondo"),
-        hex_color("color_texto"),
+        max_length("id", 10),
+        max_length("titulo", 200),
+        hex_color("color1"),
+        hex_color("color2"),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
-    nombre: Mapped[str]
-    color_fondo: Mapped[str | None]
-    color_texto: Mapped[str | None]
+    titulo: Mapped[str]
+    color1: Mapped[str | None]
+    color2: Mapped[str | None]
 
 
 class Subtema(ControlColumns, Base):
     __tablename__ = "subtemas"
+    __table_args__ = (max_length("id", 10), max_length("titulo", 200))
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    id_tema: Mapped[str] = mapped_column(
+        ForeignKey("temas.id", ondelete="RESTRICT"), index=True
+    )
+    titulo: Mapped[str]
+
+
+class Aue(ControlColumns, Base):
+    __tablename__ = "aue"
+    __table_args__ = (max_length("id", 10), max_length("descripcion", 300))
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    descripcion: Mapped[str]
+
+
+class ObjetivoDnsh(ControlColumns, Base):
+    __tablename__ = "objetivos_dnsh"
     __table_args__ = (
-        max_length("id", 5),
-        max_length("nombre", 60),
-        hex_color("color_fondo"),
-        hex_color("color_texto"),
+        max_length("id", 10),
+        max_length("titulo", 200),
+        max_length("etiqueta", 50),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
-    tema_id: Mapped[str] = mapped_column(
-        "tema", ForeignKey("temas.id", ondelete="RESTRICT"), index=True
+    titulo: Mapped[str]
+    etiqueta: Mapped[str]
+
+
+class DocumentoDnsh(ControlColumns, Base):
+    __tablename__ = "documentos_dnsh"
+    __table_args__ = (max_length("id", 10), max_length("titulo", 300))
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    id_objetivo: Mapped[str] = mapped_column(
+        ForeignKey("objetivos_dnsh.id", ondelete="RESTRICT"), index=True
     )
-    nombre: Mapped[str]
-    color_fondo: Mapped[str | None]
-    color_texto: Mapped[str | None]
-
-    tema: Mapped[Tema] = relationship()
+    titulo: Mapped[str]
 
 
-class Area(ControlColumns, Base):
-    __tablename__ = "areas"
+class TipoIijj(ControlColumns, Base):
+    __tablename__ = "tipos_iijj"
     __table_args__ = (
-        max_length("id", 5),
-        max_length("nombre", 100),
-        max_length("responsable", 100),
+        max_length("id", 10),
+        max_length("titulo", 100),
+        hex_color("color"),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
-    nombre: Mapped[str]
-    responsable: Mapped[str]
+    titulo: Mapped[str]
+    color: Mapped[str | None]
+
+
+class EstadoActuacion(ControlColumns, Base):
+    __tablename__ = "estados_actuacion"
+    __table_args__ = (
+        max_length("id", 10),
+        max_length("titulo", 50),
+        hex_color("color"),
+    )
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    titulo: Mapped[str]
+    color: Mapped[str | None]
+
+
+class EstadoIijj(ControlColumns, Base):
+    __tablename__ = "estados_iijj"
+    __table_args__ = (
+        max_length("id", 10),
+        max_length("titulo", 50),
+        hex_color("color"),
+    )
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    titulo: Mapped[str]
+    color: Mapped[str | None]
+
+
+class Convocatoria(ControlColumns, Base):
+    __tablename__ = "convocatorias"
+    __table_args__ = (max_length("id", 50),)
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)

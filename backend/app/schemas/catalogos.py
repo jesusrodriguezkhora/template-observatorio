@@ -1,20 +1,41 @@
-from pydantic import Field
-
 from app.schemas.types import ApiModel
-
-
-class AreaOut(ApiModel):
-    id: str
-    nombre: str
-    responsable: str
 
 
 class TemaOut(ApiModel):
     id: str
-    nombre: str
-    color_fondo: str | None
-    color_texto: str | None
+    titulo: str
+    color1: str | None
+    color2: str | None
 
 
-class SubtemaOut(TemaOut):
-    tema: str = Field(validation_alias="tema_id")
+class SubtemaOut(ApiModel):
+    id: str
+    id_tema: str
+    titulo: str
+
+
+class AueOut(ApiModel):
+    id: str
+    descripcion: str
+
+
+class ObjetivoDnshOut(ApiModel):
+    id: str
+    titulo: str
+    etiqueta: str
+
+
+class DocumentoDnshOut(ApiModel):
+    id: str
+    id_objetivo: str
+    titulo: str
+
+
+class CatalogoColorOut(ApiModel):
+    id: str
+    titulo: str
+    color: str | None
+
+
+class ConvocatoriaOut(ApiModel):
+    id: str

@@ -11,16 +11,15 @@ from app.models.base import (
     max_length,
     not_negative,
 )
-from app.models.catalogos import Area
 
-IMPORTES = (
+# Importes calculados a partir de las actuaciones y sus IIJJ, en céntimos.
+IMPORTES_CALCULADOS = (
+    "presupuesto_ejecutado",
     "presupuesto_solicitado",
     "presupuesto_concedido",
+    "feder_solicitado",
     "feder_concedido",
     "presupuesto_adjudicado",
-    "presupuesto_ejecutado",
-    "presupuesto_declarado",
-    "pendiente_justificar",
 )
 
 
@@ -29,16 +28,21 @@ class Proyecto(ControlColumns, Base):
     __table_args__ = (
         max_length("id", 10),
         max_length("nombre", 200),
-        max_length("nombre_corto", 50),
-        max_length("programa", 150),
-        max_length("descripcion", 2000),
-        max_length("convocatoria", 10),
+        max_length("programa", 50),
+        max_length("tipo_proyecto", 20),
+        max_length("nombre_corto", 60),
+        max_length("area_coordinadora", 100),
+        max_length("descripcion", 1500),
+        boolean("es_pai"),
+        boolean("iva_financiable"),
         CheckConstraint(
             "porcentaje_cofinanciacion BETWEEN 0 AND 100",
             name="porcentaje_cofinanciacion_range",
         ),
-        *(not_negative(importe) for importe in IMPORTES),
-        boolean("iva_financiable"),
+        *(not_negative(importe) for importe in IMPORTES_CALCULADOS),
+        not_negative("n_actuaciones"),
+        not_negative("n_iijj"),
+        not_negative("porcentaje_ejecucion"),
         iso_date("fecha_inicio"),
         iso_date("fecha_fin"),
         iso_date("fecha_resolucion"),
@@ -47,80 +51,98 @@ class Proyecto(ControlColumns, Base):
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
     nombre: Mapped[str]
-    nombre_corto: Mapped[str | None]
     programa: Mapped[str]
+    tipo_proyecto: Mapped[str]
+    es_pai: Mapped[bool]
+    nombre_corto: Mapped[str | None]
+    porcentaje_cofinanciacion: Mapped[float]
+    area_coordinadora: Mapped[str]
     descripcion: Mapped[str]
-    area_id: Mapped[str | None] = mapped_column(
-        "area", ForeignKey("areas.id", ondelete="RESTRICT"), index=True
+    convocatoria: Mapped[str] = mapped_column(
+        ForeignKey("convocatorias.id", ondelete="RESTRICT"), index=True
     )
-    convocatoria: Mapped[str | None]
-    porcentaje_cofinanciacion: Mapped[float | None]
-
-    # Importes en céntimos de euro.
-    presupuesto_solicitado: Mapped[int | None]
-    presupuesto_concedido: Mapped[int | None]
-    feder_concedido: Mapped[int | None]
-
-    # Importes calculados (no se cargan del Excel), en céntimos de euro.
-    presupuesto_adjudicado: Mapped[int | None]
-    presupuesto_ejecutado: Mapped[int | None]
-    presupuesto_declarado: Mapped[int | None]
-    pendiente_justificar: Mapped[int | None]
-
     iva_financiable: Mapped[bool]
     fecha_inicio: Mapped[date]
     fecha_fin: Mapped[date]
     fecha_resolucion: Mapped[date | None]
+    enlace_resolucion: Mapped[str | None]
 
-    area: Mapped[Area | None] = relationship()
+    # Calculados: no se cargan del Excel, los rellena el recálculo (fase C4).
+    n_actuaciones: Mapped[int] = mapped_column(default=0)
+    n_iijj: Mapped[int] = mapped_column(default=0)
+    presupuesto_ejecutado: Mapped[int] = mapped_column(default=0)
+    presupuesto_solicitado: Mapped[int] = mapped_column(default=0)
+    presupuesto_concedido: Mapped[int] = mapped_column(default=0)
+    feder_solicitado: Mapped[int] = mapped_column(default=0)
+    feder_concedido: Mapped[int] = mapped_column(default=0)
+    presupuesto_adjudicado: Mapped[int] = mapped_column(default=0)
+    pendiente_justificar: Mapped[int] = mapped_column(default=0)
+    porcentaje_ejecucion: Mapped[float] = mapped_column(default=0)
+
     objetivos: Mapped[list["ObjetivoProyecto"]] = relationship(
         back_populates="proyecto",
         order_by="ObjetivoProyecto.orden",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
-
     hitos: Mapped[list["HitoProyecto"]] = relationship(
         back_populates="proyecto",
-        order_by="HitoProyecto.orden",
+        order_by="HitoProyecto.fecha_fin",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    documentos: Mapped[list["DocumentoProyecto"]] = relationship(
+        back_populates="proyecto",
+        order_by="DocumentoProyecto.id",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
 
-class HitoProyecto(ControlColumns, Base):
-    __tablename__ = "hitos_proyecto"
-    __table_args__ = (
-        max_length("descripcion", 500),
-        iso_date("fecha"),
-        CheckConstraint("orden >= 1", name="orden_positive"),
-    )
-
-    proyecto_id: Mapped[str] = mapped_column(
-        "proyecto",
-        ForeignKey("proyectos.id", ondelete="CASCADE"),
-        primary_key=True,
-    )
-    orden: Mapped[int] = mapped_column(primary_key=True)
-    fecha: Mapped[date]
-    descripcion: Mapped[str]
-
-    proyecto: Mapped[Proyecto] = relationship(back_populates="hitos")
 
 class ObjetivoProyecto(ControlColumns, Base):
     __tablename__ = "objetivos_proyecto"
     __table_args__ = (
-        max_length("id", 10),
-        max_length("descripcion", 1000),
+        max_length("descripcion", 1500),
         CheckConstraint("orden >= 1", name="orden_positive"),
     )
 
-    proyecto_id: Mapped[str] = mapped_column(
-        "proyecto",
-        ForeignKey("proyectos.id", ondelete="CASCADE"),
-        primary_key=True,
+    id_proyecto: Mapped[str] = mapped_column(
+        ForeignKey("proyectos.id", ondelete="CASCADE"), primary_key=True
     )
-    id: Mapped[str] = mapped_column(String, primary_key=True)
+    orden: Mapped[int] = mapped_column(primary_key=True)
     descripcion: Mapped[str]
-    orden: Mapped[int]
 
     proyecto: Mapped[Proyecto] = relationship(back_populates="objetivos")
+
+
+class HitoProyecto(ControlColumns, Base):
+    __tablename__ = "hitos_proyecto"
+    __table_args__ = (
+        max_length("titulo", 200),
+        max_length("descripcion", 1500),
+        iso_date("fecha_fin"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    id_proyecto: Mapped[str] = mapped_column(
+        ForeignKey("proyectos.id", ondelete="CASCADE"), index=True
+    )
+    titulo: Mapped[str]
+    fecha_fin: Mapped[date]
+    descripcion: Mapped[str]
+
+    proyecto: Mapped[Proyecto] = relationship(back_populates="hitos")
+
+
+class DocumentoProyecto(ControlColumns, Base):
+    __tablename__ = "documentos_proyecto"
+    __table_args__ = (max_length("titulo", 200),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    id_proyecto: Mapped[str] = mapped_column(
+        ForeignKey("proyectos.id", ondelete="CASCADE"), index=True
+    )
+    titulo: Mapped[str]
+    enlace: Mapped[str | None]
+
+    proyecto: Mapped[Proyecto] = relationship(back_populates="documentos")
