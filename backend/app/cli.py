@@ -5,6 +5,7 @@ Uso (desde backend/):
     python -m app.cli recalcular
     python -m app.cli validar-excel --auxiliar A.xlsx --proyectos P.xlsx \\
         --actuaciones AC.xlsx --iijj I.xlsx
+    python -m app.cli importar-excel (mismos argumentos que validar-excel)
 """
 
 import argparse
@@ -20,6 +21,8 @@ from app.excel.checks import validate_masterviews
 from app.excel.mapping import WORKBOOKS
 from app.excel.reader import Issue
 from app.models import Usuario
+from app.services.copias import backup_database
+from app.services.importacion import apply_masterviews
 from app.services.recalculo import recalcular
 
 
@@ -76,18 +79,41 @@ def _where(issue: Issue) -> str:
     return " · ".join(parts)
 
 
-def validate_excel(sources: dict[str, str]) -> int:
-    result = validate_masterviews(sources)
-    for issue in result.issues:
+def _print_issues(issues: list[Issue]) -> None:
+    for issue in issues:
         label = "ERROR" if issue.level == "error" else "AVISO"
         print(f"{label} [{_where(issue)}] {issue.message}")
+    errors = sum(issue.level == "error" for issue in issues)
+    print(f"{errors} errores, {len(issues) - errors} avisos.")
 
-    errors = sum(issue.level == "error" for issue in result.issues)
-    warnings = len(result.issues) - errors
+
+def validate_excel(sources: dict[str, str]) -> int:
+    result = validate_masterviews(sources)
     for sheet, rows in result.rows.items():
         print(f"{sheet}: {len(rows)} filas válidas")
-    print(f"{errors} errores, {warnings} avisos.")
+    _print_issues(result.issues)
     return 1 if result.has_errors else 0
+
+
+def import_excel(sources: dict[str, str]) -> int:
+    result = validate_masterviews(sources)
+    _print_issues(result.issues)
+    if result.has_errors:
+        print("No se ha cargado nada: corrige los errores y vuelve a intentarlo.")
+        return 1
+
+    backup = backup_database("antes-de-cargar")
+    if backup:
+        print(f"Copia de seguridad: {backup}")
+
+    with SessionLocal() as db:
+        importacion = apply_masterviews(db, result, sources.values())
+        db.commit()
+        filas = importacion.resumen["filas"]
+    for sheet, count in filas.items():
+        print(f"{sheet}: {count} filas cargadas")
+    print(f"Carga aplicada (importación {importacion.id}).")
+    return 0
 
 
 def main() -> int:
@@ -104,16 +130,23 @@ def main() -> int:
     validate = commands.add_parser(
         "validar-excel", help="Comprueba las MasterView sin cargarlas"
     )
-    for workbook in WORKBOOKS:
-        validate.add_argument(f"--{workbook.name}", required=True, metavar="FICHERO")
+    load = commands.add_parser(
+        "importar-excel", help="Valida las MasterView y las carga en la base de datos"
+    )
+    for command in (validate, load):
+        for workbook in WORKBOOKS:
+            command.add_argument(f"--{workbook.name}", required=True, metavar="FICHERO")
 
     args = parser.parse_args()
     if args.command == "crear-usuario":
         return create_user(args.email, args.nombre, args.rol)
     if args.command == "recalcular":
         return recalculate()
-    if args.command == "validar-excel":
-        return validate_excel({w.name: getattr(args, w.name) for w in WORKBOOKS})
+    if args.command in ("validar-excel", "importar-excel"):
+        sources = {w.name: getattr(args, w.name) for w in WORKBOOKS}
+        if args.command == "validar-excel":
+            return validate_excel(sources)
+        return import_excel(sources)
     return 1
 
 

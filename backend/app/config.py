@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     app_name: str = "Observatorio de proyectos"
     environment: str = "development"
     database_url: str = "sqlite:///data/observatorio.db"
+    backup_dir: str = "data/backups"
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
 
     roles: Annotated[list[str], NoDecode] = ["administracion", "gestion", "politico"]
