@@ -37,6 +37,8 @@ from app.models import (
     UbicacionActuacion,
 )
 
+from app.services.recalculo import recalcular
+
 CONVOCATORIAS = [Convocatoria(id="Orden HAC/1072/2024")]
 
 TEMAS = [
@@ -307,6 +309,8 @@ def main() -> int:
         session.add_all([*SUBTEMAS, *PROYECTOS])
         session.flush()
         session.add_all(actuaciones(session))
+        session.flush()
+        recalcular(session)
         session.commit()
 
     print(

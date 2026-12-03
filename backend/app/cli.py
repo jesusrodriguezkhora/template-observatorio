@@ -1,7 +1,8 @@
-"""Gestión de usuarios desde la terminal.
+"""Comandos de administración desde la terminal.
 
 Uso (desde backend/):
     python -m app.cli crear-usuario --email admin@ayto.es --nombre "Ana" --rol administracion
+    python -m app.cli recalcular
 """
 
 import argparse
@@ -14,6 +15,7 @@ from app.auth.passwords import MIN_PASSWORD_LENGTH, hash_password
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import Usuario
+from app.services.recalculo import recalcular
 
 
 def _ask_password() -> str:
@@ -50,6 +52,14 @@ def create_user(email: str, nombre: str, rol: str) -> int:
     return 0
 
 
+def recalculate() -> int:
+    with SessionLocal() as db:
+        recalcular(db)
+        db.commit()
+    print("Campos calculados actualizados.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -59,9 +69,13 @@ def main() -> int:
     create.add_argument("--nombre", required=True)
     create.add_argument("--rol", required=True)
 
+    commands.add_parser("recalcular", help="Recalcula los campos calculados")
+
     args = parser.parse_args()
     if args.command == "crear-usuario":
         return create_user(args.email, args.nombre, args.rol)
+    if args.command == "recalcular":
+        return recalculate()
     return 1
 
 
