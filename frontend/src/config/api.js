@@ -5,5 +5,10 @@ export const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 export const API_RESOURCES = Object.freeze({
   temas: "temas",
   subtemas: "subtemas",
+  estados_actuacion: "estados_actuacion",
+  estados_iijj: "estados_iijj",
+  tipos_iijj: "tipos_iijj",
   proyectos: "proyectos",
+  actuaciones: "actuaciones",
+  instrumentos: "iijj",
 });

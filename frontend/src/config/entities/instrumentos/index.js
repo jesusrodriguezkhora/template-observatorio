@@ -6,7 +6,7 @@ export const instrumentos = {
   key: "instrumentos",
   labels: { singular: "Instrumento jurídico", plural: "Instrumentos jurídicos" },
   displayField: "nombre",
-  parent: { entity: "actuaciones", field: "actuacion_id" },
+  parent: { entity: "actuaciones", field: "id_actuacion" },
   columns,
   widgets,
   browser: {},

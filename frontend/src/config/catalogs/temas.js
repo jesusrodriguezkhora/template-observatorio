@@ -1,5 +1,5 @@
 export const temas = {
   key: "temas",
-  displayField: "nombre",
-  colors: { background: "color_fondo", text: "color_texto" },
+  displayField: "titulo",
+  colors: { background: "color1", text: "color2" },
 };

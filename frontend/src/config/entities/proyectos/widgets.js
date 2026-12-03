@@ -7,15 +7,14 @@ export const widgets = {
         overlineLabel: "ID proyecto",
         title: ["nombre_corto", "nombre"],
         subtitle: "programa",
-        points: { entity: "actuaciones", lon: "longitud", lat: "latitud" },
+        points: { entity: "actuaciones", locations: "ubicaciones", lon: "longitud", lat: "latitud" },
       },
     ],
   },
   responsable: {
     title: "Responsable y coordinación",
     fragments: [
-      { type: "info", subtitle: "Área coordinadora", field: "area", valueType: "ref", catalog: "areas" },
-      { type: "info", subtitle: "Responsable del área", field: "area", valueType: "ref", catalog: "areas", displayField: "responsable" },
+      { type: "info", subtitle: "Área coordinadora", field: "area_coordinadora" },
     ],
   },
   informacion: {
@@ -23,9 +22,7 @@ export const widgets = {
     fragments: [
       { type: "info", subtitle: "Programa / plan", field: "programa" },
       { type: "info", subtitle: "Descripción", field: "descripcion" },
-      { type: "list", subtitle: "Objetivos", field: "objetivos", badge: "id", text: "descripcion", hideIfEmpty: true },
-      { type: "info", subtitle: "Temas", field: "temas", valueType: "chips", catalog: "temas" },
-      { type: "info", subtitle: "Subtemas", field: "subtemas", valueType: "chips", catalog: "subtemas", hideIfEmpty: true },
+      { type: "list", subtitle: "Objetivos", field: "objetivos", badge: "orden", text: "descripcion", hideIfEmpty: true },
     ],
   },
   presupuesto: {
@@ -77,7 +74,8 @@ export const widgets = {
         parts: {
           entity: "actuaciones",
           groupBy: "estado",
-          groups: ["Finalizada", "En ejecución", "En licitación", "Pendiente"],
+          catalog: "estados_actuacion",
+          color: "color",
         },
       },
       {
@@ -87,7 +85,7 @@ export const widgets = {
         total: "presupuesto_concedido",
         valueType: "currency",
         remainderLabel: "Pendiente de ejecutar",
-        parts: { entity: "actuaciones", value: "presupuesto_ejecutado" },
+        parts: { entity: "actuaciones", value: "ejecutado" },
         center: {
           field: "porcentaje_ejecucion",
           valueType: "percent",
@@ -133,7 +131,6 @@ export const widgets = {
           { label: "Concedido", field: "presupuesto_concedido" },
           { label: "Adjudicado (formalizado)", field: "presupuesto_adjudicado" },
           { label: "Ejecutado (pagado)", field: "presupuesto_ejecutado" },
-          { label: "Declarado (SPB)", field: "presupuesto_declarado" },
         ],
       },
       {

@@ -6,7 +6,7 @@ export const actuaciones = {
   key: "actuaciones",
   labels: { singular: "Actuación", plural: "Actuaciones" },
   displayField: "nombre",
-  parent: { entity: "proyectos", field: "proyecto_id" },
+  parent: { entity: "proyectos", field: "id_proyecto" },
   columns,
   widgets,
   browser: {},
