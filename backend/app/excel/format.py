@@ -13,6 +13,9 @@ class ExcelFormat:
     date_hint: str = "dd/mm/aaaa"
     true_values: tuple[str, ...] = ("sí", "si")
     false_values: tuple[str, ...] = ("no",)
+    # Formatos de celda al exportar (códigos de formato de Excel).
+    excel_date_format: str = "dd/mm/yyyy"
+    excel_money_format: str = '#,##0.00 "€"'
 
 
 EXCEL_FORMAT = ExcelFormat()

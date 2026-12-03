@@ -42,6 +42,7 @@ class Sheet:
 @dataclass(frozen=True)
 class Workbook:
     name: str
+    title: str  # nombre del fichero al exportar, sin extensión
     sheets: tuple[Sheet, ...]
 
 
@@ -62,6 +63,7 @@ def required(header: str, parse: p.Parser, **options) -> Column:
 
 AUXILIAR = Workbook(
     "auxiliar",
+    "MasterViewAuxiliar",
     (
         Sheet(
             "Temas",
@@ -148,6 +150,7 @@ AUXILIAR = Workbook(
 
 PROYECTOS = Workbook(
     "proyectos",
+    "MasterViewProyectos",
     (
         Sheet(
             "Proyectos",
@@ -216,6 +219,7 @@ PROYECTOS = Workbook(
 
 ACTUACIONES = Workbook(
     "actuaciones",
+    "MasterViewActuaciones",
     (
         Sheet(
             "Actuaciones",
@@ -318,6 +322,7 @@ ACTUACIONES = Workbook(
 
 IIJJ = Workbook(
     "iijj",
+    "MasterViewIIJJ",
     (
         Sheet(
             "IIJJ",

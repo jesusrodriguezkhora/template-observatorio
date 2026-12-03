@@ -7,6 +7,7 @@ import { CARGA_CONFIG } from "../config/carga";
 import { clearCatalogCache } from "../entities/queries";
 import { useAsyncData } from "../hooks/useAsyncData";
 import { listImportaciones } from "../services/importacionesService";
+import ExportCard from "./ExportCard";
 import ImportacionPanel from "./ImportacionPanel";
 import ImportacionesHistory from "./ImportacionesHistory";
 import UploadForm from "./UploadForm";
@@ -38,6 +39,7 @@ function CargaContent() {
       }}
     >
       <Stack spacing={3} sx={{ minWidth: 0 }}>
+        <ExportCard />
         <UploadForm onUploaded={handleUploaded} />
         {currentId !== null && (
           <ImportacionPanel

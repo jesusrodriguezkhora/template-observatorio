@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.api.exportacion import router as exportacion_router
 from app.api.importaciones import router as importaciones_router
 from app.api.router import build_router
 from app.auth.router import router as auth_router
@@ -21,6 +22,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Disposition"],
 )
 
 
@@ -32,3 +34,4 @@ def health(session: Annotated[Session, Depends(get_session)]):
 app.include_router(build_router(), prefix="/api")
 app.include_router(auth_router, prefix="/api")
 app.include_router(importaciones_router, prefix="/api")
+app.include_router(exportacion_router, prefix="/api")

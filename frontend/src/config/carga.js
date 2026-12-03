@@ -23,11 +23,19 @@ export const CARGA_CONFIG = Object.freeze({
     fallida: { label: "Fallida", color: "error" },
   },
 
+  // Nombre del .zip si el backend no lo indica.
+  exportFilename: "MasterView.zip",
+
   // Máximo de altas o bajas que se listan por hoja; del resto solo se da el número.
   maxListedKeys: 50,
 
   texts: {
     noApi: "La carga de datos necesita el backend: configura VITE_API_URL.",
+    exportTitle: "Descargar los datos actuales",
+    exportHint:
+      "Las cuatro MasterView con los datos que hay ahora, en un .zip, listas para editarlas y volver a subirlas.",
+    export: "Descargar Excel",
+    exporting: "Preparando…",
     uploadTitle: "Subir las MasterView",
     chooseFile: "Elegir fichero",
     upload: "Subir y previsualizar",

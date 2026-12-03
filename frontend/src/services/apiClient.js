@@ -21,6 +21,16 @@ async function readDetail(response) {
   }
 }
 
+async function throwIfFailed(response) {
+  if (response.ok) {
+    return;
+  }
+  if (response.status === 401) {
+    notifySessionExpired();
+  }
+  throw new ApiError(response.status, await readDetail(response));
+}
+
 function encodeBody(body) {
   if (body === undefined) {
     return { headers: {}, payload: undefined };
@@ -35,6 +45,11 @@ function encodeBody(body) {
   };
 }
 
+function filenameFrom(response) {
+  const header = response.headers.get("Content-Disposition") ?? "";
+  return header.match(/filename="?([^";]+)"?/)?.[1] ?? null;
+}
+
 export async function apiRequest(path, { method = "GET", params, body } = {}) {
   const { headers, payload } = encodeBody(body);
   const response = await fetch(buildUrl(path, params), {
@@ -43,12 +58,14 @@ export async function apiRequest(path, { method = "GET", params, body } = {}) {
     headers: { Accept: "application/json", ...headers },
     body: payload,
   });
-
-  if (!response.ok) {
-    if (response.status === 401) {
-      notifySessionExpired();
-    }
-    throw new ApiError(response.status, await readDetail(response));
-  }
+  await throwIfFailed(response);
   return response.status === 204 ? null : response.json();
+}
+
+export async function apiDownload(path, params) {
+  const response = await fetch(buildUrl(path, params), {
+    credentials: "include",
+  });
+  await throwIfFailed(response);
+  return { blob: await response.blob(), filename: filenameFrom(response) };
 }
