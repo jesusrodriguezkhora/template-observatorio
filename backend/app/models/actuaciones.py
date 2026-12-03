@@ -1,4 +1,5 @@
 from datetime import date
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     CheckConstraint,
@@ -21,6 +22,9 @@ from app.models.base import (
 )
 from app.models.catalogos import Aue, ObjetivoDnsh, Subtema, Tema
 from app.models.proyectos import Proyecto
+
+if TYPE_CHECKING:
+    from app.models.iijj import Iijj
 
 GENERA_INGRESOS = ("Sí", "No", "Por confirmar")
 
@@ -149,6 +153,12 @@ class Actuacion(ControlColumns, Base):
     )
     agrupaciones_pai: Mapped[list["AgrupacionPai"]] = relationship(
         order_by="AgrupacionPai.id_actuacion_pai",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    iijj: Mapped[list["Iijj"]] = relationship(
+        back_populates="actuacion",
+        order_by="Iijj.id",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )

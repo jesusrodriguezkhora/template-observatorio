@@ -21,7 +21,9 @@ from app.models import (
     DnshActuacion,
     DocumentoProyecto,
     EstadoActuacion,
+    EstadoIijj,
     HitoProyecto,
+    Iijj,
     IndicadorActuacion,
     ObjetivoDnsh,
     ObjetivoProyecto,
@@ -29,7 +31,9 @@ from app.models import (
     Proyecto,
     Subtema,
     Tema,
+    TipoIijj,
     TipologiaActuacion,
+    TipologiaIijj,
     UbicacionActuacion,
 )
 
@@ -68,6 +72,16 @@ OBJETIVOS_DNSH = [
     ObjetivoDnsh(
         id="2", titulo="Adaptación al cambio climático", etiqueta="Adaptación"
     ),
+]
+
+TIPOS_IIJJ = [
+    TipoIijj(id="1", titulo="Obra", color="#1565C0"),
+    TipoIijj(id="2", titulo="Servicio", color="#6A1B9A"),
+]
+
+ESTADOS_IIJJ = [
+    EstadoIijj(id="1", titulo="Licitación", color="#EF6C00"),
+    EstadoIijj(id="2", titulo="Formalizado", color="#2E7D32"),
 ]
 
 
@@ -209,6 +223,44 @@ def actuaciones(session) -> list[Actuacion]:
             AgrupacionPai(id_actuacion_pai="P1.A1"),
             AgrupacionPai(id_actuacion_pai="P1.A2"),
         ],
+        iijj=[
+            Iijj(
+                id="21209/2021",
+                nombre="Redacción del proyecto y dirección de obra",
+                tipo="2",
+                estado="2",
+                numero_expediente="21209/2021",
+                descripcion="Redacción del proyecto, dirección de obra y coordinación.",
+                fecha_inicio=date(2022, 4, 28),
+                fecha_fin=date(2022, 8, 28),
+                adjudicatario="Estudio de arquitectura de ejemplo",
+                importe_licitacion_sin_iva=cents("600000"),
+                importe_licitacion_con_iva=cents("726000"),
+                importe_adjudicacion_sin_iva=cents("546000"),
+                importe_adjudicacion_con_iva=cents("660660"),
+                importe_imputado_pai=cents("337974.76"),
+                fecha_licitacion=date(2021, 11, 15),
+                fecha_adjudicacion=date(2022, 3, 1),
+                fecha_formalizado=date(2022, 4, 28),
+                tipologias=[
+                    TipologiaIijj(
+                        id_dato="P1.A1",
+                        titulo="Regeneración del edificio",
+                        tipo="4 Patrimonio urbano, turismo y cultura",
+                        descripcion="4.1 Rehabilitación y protección del patrimonio urbano",
+                        importe=cents("337974.76"),
+                    )
+                ],
+            ),
+            Iijj(
+                id="70080/2026",
+                nombre="Dirección facultativa de la obra",
+                tipo="2",
+                estado="1",
+                numero_expediente="70080/2026",
+                descripcion="Dirección facultativa y coordinación de seguridad y salud.",
+            ),
+        ],
     )
     minima = Actuacion(
         id="P1.O2",
@@ -241,7 +293,15 @@ def main() -> int:
             print("La base de datos ya tiene datos; no se carga nada.")
             return 1
         session.add_all(
-            [*CONVOCATORIAS, *TEMAS, *AUE, *ESTADOS_ACTUACION, *OBJETIVOS_DNSH]
+            [
+                *CONVOCATORIAS,
+                *TEMAS,
+                *AUE,
+                *ESTADOS_ACTUACION,
+                *OBJETIVOS_DNSH,
+                *TIPOS_IIJJ,
+                *ESTADOS_IIJJ,
+            ]
         )
         session.flush()
         session.add_all([*SUBTEMAS, *PROYECTOS])
@@ -252,7 +312,7 @@ def main() -> int:
     print(
         f"Cargados: {len(CONVOCATORIAS)} convocatoria, {len(TEMAS)} temas, "
         f"{len(SUBTEMAS)} subtemas, {len(AUE)} AUE, {len(PROYECTOS)} proyectos "
-        "y 2 actuaciones."
+        "y 2 actuaciones con 2 instrumentos jurídicos."
     )
     return 0
 

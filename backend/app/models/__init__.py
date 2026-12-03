@@ -22,6 +22,7 @@ from app.models.catalogos import (
 )
 from app.models.documentos import Documento
 from app.models.historial import Cambio, Importacion
+from app.models.iijj import Iijj, TipologiaIijj
 from app.models.proyectos import (
     DocumentoProyecto,
     HitoProyecto,
@@ -45,6 +46,7 @@ __all__ = [
     "EstadoActuacion",
     "EstadoIijj",
     "HitoProyecto",
+    "Iijj",
     "Importacion",
     "IndicadorActuacion",
     "ObjetivoDnsh",
@@ -57,6 +59,7 @@ __all__ = [
     "Tema",
     "TipoIijj",
     "TipologiaActuacion",
+    "TipologiaIijj",
     "UbicacionActuacion",
     "Usuario",
 ]
