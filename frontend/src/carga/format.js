@@ -22,6 +22,13 @@ export function formatValue(value) {
     : value;
 }
 
+export function workbookLabel(field) {
+  return (
+    CARGA_CONFIG.workbooks.find((workbook) => workbook.field === field)?.label ??
+    field
+  );
+}
+
 export function getEstado(estado) {
   return CARGA_CONFIG.estados[estado] ?? { label: estado, color: "default" };
 }

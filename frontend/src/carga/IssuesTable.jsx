@@ -1,9 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
-import { CARGA_CONFIG } from "../config/carga";
-
-function workbookLabel(field) {
-  return CARGA_CONFIG.workbooks.find((workbook) => workbook.field === field)?.label ?? field;
-}
+import { workbookLabel } from "./format";
 
 function IssuesTable({ title, issues }) {
   if (issues.length === 0) {

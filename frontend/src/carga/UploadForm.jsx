@@ -32,7 +32,7 @@ function UploadForm({ onUploaded }) {
   const [files, setFiles] = useState({});
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
-  const complete = workbooks.every((workbook) => files[workbook.field]);
+  const hasFiles = workbooks.some((workbook) => files[workbook.field]);
 
   function handleFileChange(field, file) {
     setFiles((current) => ({ ...current, [field]: file }));
@@ -55,8 +55,11 @@ function UploadForm({ onUploaded }) {
 
   return (
     <Paper component="form" variant="outlined" onSubmit={handleSubmit} sx={{ p: 2 }}>
-      <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
+      <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
         {texts.uploadTitle}
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        {texts.uploadHint}
       </Typography>
       <Stack spacing={1.5}>
         {workbooks.map((workbook) => (
@@ -73,7 +76,7 @@ function UploadForm({ onUploaded }) {
           {error.message}
         </Alert>
       )}
-      <Button type="submit" variant="contained" disabled={!complete || sending} sx={{ mt: 2 }}>
+      <Button type="submit" variant="contained" disabled={!hasFiles || sending} sx={{ mt: 2 }}>
         {sending ? texts.uploading : texts.upload}
       </Button>
     </Paper>

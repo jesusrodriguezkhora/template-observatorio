@@ -12,7 +12,7 @@ import ChangesDetail from "./ChangesDetail";
 import ConfirmDialog from "./ConfirmDialog";
 import EstadoChip from "./EstadoChip";
 import IssuesTable from "./IssuesTable";
-import { formatDateTime } from "./format";
+import { formatDateTime, workbookLabel } from "./format";
 
 const { texts } = CARGA_CONFIG;
 
@@ -23,6 +23,7 @@ function ImportacionView({ importacion, busy, onApply, onDiscard }) {
   const errors = issues.filter((issue) => issue.nivel === "error");
   const warnings = issues.filter((issue) => issue.nivel !== "error");
   const pending = importacion.estado === "previsualizada";
+  const completed = (resumen.completados ?? []).map(workbookLabel);
 
   function handleConfirm() {
     setConfirming(false);
@@ -44,6 +45,11 @@ function ImportacionView({ importacion, busy, onApply, onDiscard }) {
       <Typography variant="body2" color="text.secondary" sx={{ wordBreak: "break-word" }}>
         {importacion.fichero}
       </Typography>
+      {completed.length > 0 && (
+        <Typography variant="body2" color="text.secondary">
+          {texts.completed}: {completed.join(", ")}
+        </Typography>
+      )}
 
       {pending && (
         <Alert severity="info" sx={{ mt: 2 }}>

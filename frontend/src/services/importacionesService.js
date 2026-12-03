@@ -13,7 +13,9 @@ export function getImportacion(id) {
 export function createImportacion(files) {
   const form = new FormData();
   for (const [field, file] of Object.entries(files)) {
-    form.append(field, file);
+    if (file) {
+      form.append(field, file);
+    }
   }
   return apiRequest(RESOURCE, { method: "POST", body: form });
 }

@@ -50,10 +50,10 @@ def create_importacion(
     db: SessionDep,
     store: StoreDep,
     user: AdminUser,
-    auxiliar: Annotated[UploadFile, File()],
-    proyectos: Annotated[UploadFile, File()],
-    actuaciones: Annotated[UploadFile, File()],
-    iijj: Annotated[UploadFile, File()],
+    auxiliar: Annotated[UploadFile | None, File()] = None,
+    proyectos: Annotated[UploadFile | None, File()] = None,
+    actuaciones: Annotated[UploadFile | None, File()] = None,
+    iijj: Annotated[UploadFile | None, File()] = None,
 ):
     files = {
         "auxiliar": auxiliar,
@@ -64,8 +64,12 @@ def create_importacion(
     uploads = [
         Upload(workbook, file.filename or f"{workbook}.xlsx", file.file.read())
         for workbook, file in files.items()
+        if file is not None
     ]
-    importacion = preview(db, store, uploads, user.id)
+    try:
+        importacion = preview(db, store, uploads, user.id)
+    except CargaError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
     db.commit()
     return importacion
 
