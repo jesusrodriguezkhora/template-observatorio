@@ -1,0 +1,35 @@
+# Backend del observatorio. Se levanta desde esta carpeta:
+#   docker compose up -d --build
+# Lee deploy/.env (OBSERVATORIO, BACKEND_PORT) y deploy/backend.env.
+name: observatorio-${OBSERVATORIO}
+
+services:
+  backend:
+    build: ../backend
+    image: observatorio-${OBSERVATORIO}-backend
+    container_name: observatorio_${OBSERVATORIO}_backend
+    restart: unless-stopped
+    env_file: backend.env
+    ports:
+      - "${BACKEND_PORT}:8000"
+    volumes:
+      # Base de datos, copias de seguridad y ficheros subidos.
+      - ./data:/app/data
+    networks:
+      - default
+      - noreply
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  # Red del Noreply Mail Engine, para enviar los correos.
+  noreply:
+    external: true
+    name: noreply_mail_engine_default
