@@ -16,8 +16,9 @@ from sqlalchemy import func, select
 from app.auth.passwords import MIN_PASSWORD_LENGTH, hash_password
 from app.config import get_settings
 from app.db import SessionLocal
+from app.excel.checks import validate_masterviews
 from app.excel.mapping import WORKBOOKS
-from app.excel.reader import Issue, read_masterviews
+from app.excel.reader import Issue
 from app.models import Usuario
 from app.services.recalculo import recalcular
 
@@ -76,7 +77,7 @@ def _where(issue: Issue) -> str:
 
 
 def validate_excel(sources: dict[str, str]) -> int:
-    result = read_masterviews(sources)
+    result = validate_masterviews(sources)
     for issue in result.issues:
         label = "ERROR" if issue.level == "error" else "AVISO"
         print(f"{label} [{_where(issue)}] {issue.message}")
