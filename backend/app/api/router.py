@@ -33,6 +33,7 @@ def _list_endpoint(resource: Resource):
             select(resource.model)
             .where(*_filter_conditions(resource, request))
             .order_by(*resource.order_by)
+            .options(*resource.list_options)
         )
         return session.scalars(statement).all()
 
@@ -48,10 +49,12 @@ def _detail_endpoint(name: str, resource: Resource):
 
     return get_row
 
+
 def _check_roles(name: str, resource: Resource) -> None:
     unknown = set(resource.roles) - set(get_settings().roles)
     if unknown:
         raise RuntimeError(f"Recurso {name}: roles desconocidos {sorted(unknown)}")
+
 
 def build_router() -> APIRouter:
     router = APIRouter()
@@ -68,7 +71,7 @@ def build_router() -> APIRouter:
             dependencies=guard,
         )
         router.add_api_route(
-            f"/{name}/{{id}}",
+            f"/{name}/{{id:path}}",
             _detail_endpoint(name, resource),
             methods=["GET"],
             response_model=resource.detail_schema or resource.schema,
