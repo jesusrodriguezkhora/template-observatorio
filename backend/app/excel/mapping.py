@@ -19,6 +19,7 @@ class Column:
     required: bool = False
     field: str | None = None
     ref: str | None = None
+    default: Any = None
 
     @property
     def name(self) -> str:
@@ -223,7 +224,7 @@ ACTUACIONES = Workbook(
                 required("id_proyecto", p.text(10), ref="Proyectos"),
                 required("nombre", p.text(200)),
                 required("estado", p.text(10), ref="EstadosActuacion"),
-                Column("operacion_destacada", p.boolean()),
+                Column("operacion_destacada", p.boolean(), default=False),
                 Column("fecha_inicio", p.date_()),
                 Column("fecha_fin", p.date_()),
                 required("descripcion", p.text(1000)),
@@ -234,7 +235,7 @@ ACTUACIONES = Workbook(
                 required("feder_solicitado", p.money()),
                 required("feder_concedido", p.money()),
                 required("ejecutado", p.money()),
-                Column("otras_fuentes", p.boolean()),
+                Column("otras_fuentes", p.boolean(), default=False),
                 required("iva_financiable", p.boolean()),
                 required("porcentaje_costes_indirectos", p.percent()),
                 required("genera_ingresos", p.choice(GENERA_INGRESOS)),

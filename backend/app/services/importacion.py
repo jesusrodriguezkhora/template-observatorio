@@ -48,6 +48,8 @@ from app.models.actuaciones import (
     subtemas_actuacion,
     temas_actuacion,
 )
+from app.services.diferencias import diff_masterviews, record_changes, summarize
+
 from app.services.recalculo import recalcular
 
 Rows = list[dict[str, Any]]
@@ -75,8 +77,6 @@ def _actuaciones(rows: list[ParsedRow]) -> dict[Any, Rows]:
         for field, (table, column) in links.items():
             for id_ in values.pop(field) or []:
                 result[table].append({"id_actuacion": values["id"], column: id_})
-        values["operacion_destacada"] = bool(values["operacion_destacada"])
-        values["otras_fuentes"] = bool(values["otras_fuentes"])
         result[Actuacion].append(values)
     return result
 
@@ -173,6 +173,8 @@ def apply_masterviews(
     if result.has_errors:
         raise ValueError("No se puede cargar un Excel con errores")
 
+    diff = diff_masterviews(session, result)
+
     for table in _content_tables():
         session.execute(table.delete())
 
@@ -188,10 +190,11 @@ def apply_masterviews(
     importacion = Importacion(
         fichero=", ".join(Path(name).name for name in files),
         estado="aplicada",
-        resumen={"filas": counts},
+        resumen={"filas": counts, "cambios": summarize(diff)},
         creada_por=usuario_id,
         aplicada_en=datetime.now(UTC),
     )
     session.add(importacion)
     session.flush()
+    record_changes(session, diff, importacion.id, usuario_id)
     return importacion

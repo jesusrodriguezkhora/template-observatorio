@@ -22,6 +22,7 @@ from app.excel.mapping import WORKBOOKS
 from app.excel.reader import Issue
 from app.models import Usuario
 from app.services.copias import backup_database
+from app.services.diferencias import Diff, diff_masterviews
 from app.services.importacion import apply_masterviews
 from app.services.recalculo import recalcular
 
@@ -87,12 +88,35 @@ def _print_issues(issues: list[Issue]) -> None:
     print(f"{errors} errores, {len(issues) - errors} avisos.")
 
 
+def _print_diff(diff: Diff) -> None:
+    if not diff:
+        print("Sin cambios respecto a la base de datos.")
+        return
+    for sheet, sheet_diff in diff.items():
+        print(
+            f"{sheet}: {len(sheet_diff.added)} altas, "
+            f"{len(sheet_diff.removed)} bajas, {len(sheet_diff.changed)} cambios"
+        )
+        for change in sheet_diff.changed:
+            registro = " + ".join(str(part) for part in change.key)
+            print(
+                f"  {registro} · {change.field}: "
+                f"{change.before_text} → {change.after_text}"
+            )
+
+
 def validate_excel(sources: dict[str, str]) -> int:
     result = validate_masterviews(sources)
     for sheet, rows in result.rows.items():
         print(f"{sheet}: {len(rows)} filas válidas")
     _print_issues(result.issues)
-    return 1 if result.has_errors else 0
+    if result.has_errors:
+        return 1
+
+    print("\nSi se carga, cambiaría:")
+    with SessionLocal() as db:
+        _print_diff(diff_masterviews(db, result))
+    return 0
 
 
 def import_excel(sources: dict[str, str]) -> int:

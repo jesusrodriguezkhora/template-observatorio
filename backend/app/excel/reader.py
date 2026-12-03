@@ -161,7 +161,7 @@ class _SheetReader:
             if column.required:
                 self.issue("error", "es obligatorio", number, column.header)
                 return None, False
-            return None, True
+            return column.default, True
         try:
             return column.parse(raw), True
         except CellError as error:

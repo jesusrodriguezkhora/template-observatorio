@@ -124,6 +124,7 @@ def money() -> Parser:
             raise CellError("como máximo 2 decimales")
         return int(amount * 100)
 
+    parse.kind = "money"  # el diff lo muestra en euros, no en céntimos
     return parse
 
 
