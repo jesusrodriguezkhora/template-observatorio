@@ -1,5 +1,7 @@
 import { COLUMN_TYPES } from "../columns";
+import { CATALOG_DEFINITIONS } from "../config/catalogs";
 
+const CATALOG_KEYS = new Set(CATALOG_DEFINITIONS.map((catalog) => catalog.key));
 function validateRelatedParts(parts) {
   const errors = [];
   if (!parts.entity) {
@@ -25,6 +27,20 @@ function validateRelatedParts(parts) {
         }
       });
     }
+  }
+  if (parts.catalog !== undefined) {
+    if (!parts.groupBy) {
+      errors.push('"catalog" solo tiene sentido con "groupBy"');
+    }
+    if (parts.groups !== undefined) {
+      errors.push('usa "catalog" o "groups", no los dos');
+    }
+    if (!CATALOG_KEYS.has(parts.catalog)) {
+      errors.push(`el catálogo "${parts.catalog}" no existe`);
+    }
+  }
+  if (parts.color !== undefined && typeof parts.color !== "string") {
+    errors.push('"color" debe ser el nombre de un campo');
   }
   return errors;
 }

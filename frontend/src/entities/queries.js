@@ -27,6 +27,11 @@ function listLookupSource(source) {
   return catalogCache.get(source.key);
 }
 
+export async function loadCatalog(key) {
+  const source = getLookupSource(key);
+  return { ...source, rows: await listLookupSource(source) };
+}
+
 export async function loadLookups(defs) {
   const sources = getLookupKeys(defs).map(getLookupSource);
   const results = await Promise.all(sources.map(listLookupSource));

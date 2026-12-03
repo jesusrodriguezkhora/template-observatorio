@@ -97,7 +97,15 @@ function normalizeGroup(group) {
   };
 }
 
-export function getGroupedParts(parts, rows, emptyLabel) {
+function catalogGroups(parts, catalog) {
+  return catalog.rows.map((row) => ({
+    value: String(row.id),
+    label: String(row[catalog.displayField] ?? row.id),
+    color: (parts.color && row[parts.color]) || null,
+  }));
+}
+
+export function getGroupedParts(parts, rows, emptyLabel, catalog = null) {
   const counts = new Map();
   for (const row of rows) {
     const raw = row[parts.groupBy];
@@ -105,7 +113,9 @@ export function getGroupedParts(parts, rows, emptyLabel) {
     counts.set(value, (counts.get(value) ?? 0) + 1);
   }
 
-  const declared = (parts.groups ?? []).map(normalizeGroup);
+  const declared = catalog
+    ? catalogGroups(parts, catalog)
+    : (parts.groups ?? []).map(normalizeGroup);
   const declaredValues = new Set(declared.map((group) => group.value));
   const extra = [...counts.keys()]
     .filter((value) => !declaredValues.has(value))
