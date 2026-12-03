@@ -10,21 +10,31 @@ function toCoordinate(value, min, max) {
     : null;
 }
 
+function getLocations(config, row) {
+  if (!config.locations) {
+    return [row];
+  }
+  const locations = row[config.locations];
+  return Array.isArray(locations) ? locations : [];
+}
+
 export function getMapPoints(config, rows, displayField) {
-  return rows.flatMap((row, index) => {
-    const lon = toCoordinate(row[config.lon], -180, 180);
-    const lat = toCoordinate(row[config.lat], -90, 90);
-    if (lon === null || lat === null) {
-      return [];
-    }
-    return [
-      {
-        key: String(row.id),
-        label: String(row[config.label ?? displayField] ?? ""),
-        path: getDetailPath(config.entity, row.id),
-        position: [lat, lon],
-        slot: index,
-      },
-    ];
-  });
+  return rows.flatMap((row, slot) =>
+    getLocations(config, row).flatMap((location, index) => {
+      const lon = toCoordinate(location[config.lon], -180, 180);
+      const lat = toCoordinate(location[config.lat], -90, 90);
+      if (lon === null || lat === null) {
+        return [];
+      }
+      return [
+        {
+          key: `${row.id}/${index}`,
+          label: String(row[config.label ?? displayField] ?? ""),
+          path: getDetailPath(config.entity, row.id),
+          position: [lat, lon],
+          slot,
+        },
+      ];
+    }),
+  );
 }

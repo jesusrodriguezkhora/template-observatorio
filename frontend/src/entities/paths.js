@@ -3,7 +3,7 @@ export function getBrowserPath(key) {
 }
 
 export function getDetailPath(key, id) {
-  return `/${key}/${id}`;
+  return `/${key}/${encodeURIComponent(id)}`;
 }
 
 export function getParentPath(entity, record) {

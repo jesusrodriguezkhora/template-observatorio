@@ -1,8 +1,9 @@
 export const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
-export const API_RESOURCES = new Set([
-  "areas",
-  "temas",
-  "subtemas",
-  "proyectos",
-]);
+// Entidades y catálogos que se piden a la API: clave del frontend → recurso del
+// backend. Lo que no esté aquí sale de los datos simulados (src/mocks/data.js).
+export const API_RESOURCES = Object.freeze({
+  temas: "temas",
+  subtemas: "subtemas",
+  proyectos: "proyectos",
+});

@@ -3,7 +3,13 @@ import { loadRelatedRows } from "../entities/queries";
 import { getMapPoints } from "./points";
 
 export function getPointsKey(points) {
-  return `${points.entity}/${points.lon}/${points.lat}/${points.label ?? ""}`;
+  return [
+    points.entity,
+    points.locations ?? "",
+    points.lon,
+    points.lat,
+    points.label ?? "",
+  ].join("/");
 }
 
 export async function loadMapPoints(points, entity, record) {
