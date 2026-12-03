@@ -6,20 +6,31 @@ Uso (desde backend/, con la base de datos ya migrada):
 
 import sys
 from datetime import date
+from decimal import Decimal
 
 from sqlalchemy import func, select
 
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import (
+    Actuacion,
+    AgrupacionPai,
     Aue,
+    ClimateProofingActuacion,
     Convocatoria,
+    DnshActuacion,
     DocumentoProyecto,
+    EstadoActuacion,
     HitoProyecto,
+    IndicadorActuacion,
+    ObjetivoDnsh,
     ObjetivoProyecto,
+    OtraFuenteActuacion,
     Proyecto,
     Subtema,
     Tema,
+    TipologiaActuacion,
+    UbicacionActuacion,
 )
 
 CONVOCATORIAS = [Convocatoria(id="Orden HAC/1072/2024")]
@@ -37,10 +48,31 @@ SUBTEMAS = [
 ]
 
 AUE = [
-    Aue(id="OE1", descripcion="Ordenar el territorio y hacer un uso racional del suelo"),
+    Aue(
+        id="OE1", descripcion="Ordenar el territorio y hacer un uso racional del suelo"
+    ),
     Aue(id="OE3", descripcion="Prevenir y reducir los efectos del cambio climático"),
     Aue(id="OE5", descripcion="Favorecer la proximidad y la movilidad sostenible"),
 ]
+
+
+ESTADOS_ACTUACION = [
+    EstadoActuacion(id="1", titulo="Planificada", color="#9E9E9E"),
+    EstadoActuacion(id="2", titulo="Iniciada", color="#2E7D32"),
+]
+
+OBJETIVOS_DNSH = [
+    ObjetivoDnsh(
+        id="1", titulo="Mitigación del cambio climático", etiqueta="Mitigación"
+    ),
+    ObjetivoDnsh(
+        id="2", titulo="Adaptación al cambio climático", etiqueta="Adaptación"
+    ),
+]
+
+
+def cents(euros: str) -> int:
+    return int(Decimal(euros) * 100)
 
 
 def objetivos(*descripciones: str) -> list[ObjetivoProyecto]:
@@ -102,6 +134,103 @@ PROYECTOS = [
 ]
 
 
+def actuaciones(session) -> list[Actuacion]:
+    """Dos actuaciones del PAI: una con todas sus tablas y otra mínima."""
+    tema, subtema, aue = (
+        session.get(Tema, "1"),
+        session.get(Subtema, "1"),
+        session.get(Aue, "OE3"),
+    )
+    completa = Actuacion(
+        id="P1.O1",
+        id_proyecto="PAI",
+        nombre="Regeneración de un espacio patrimonial y su entorno",
+        estado="2",
+        operacion_destacada=True,
+        fecha_inicio=date(2026, 6, 12),
+        fecha_fin=date(2030, 12, 31),
+        descripcion="Recuperación de un conjunto histórico como espacio cultural.",
+        coste_total=cents("1500000"),
+        coste_subvencionable=cents("1500000"),
+        presupuesto_solicitado=cents("1000000"),
+        feder_solicitado=cents("600000"),
+        presupuesto_concedido=cents("726900"),
+        feder_concedido=cents("436140"),
+        ejecutado=cents("33797.47"),
+        otras_fuentes=True,
+        iva_financiable=True,
+        porcentaje_costes_indirectos=7,
+        genera_ingresos="Por confirmar",
+        concejalia="Patrimonio y Cultura",
+        ubicaciones=[
+            UbicacionActuacion(orden=1, latitud=37.975586, longitud=-0.6847),
+            UbicacionActuacion(orden=2, latitud=37.97412, longitud=-0.68305),
+        ],
+        temas=[tema],
+        subtemas=[subtema],
+        aue=[aue],
+        indicadores=[
+            IndicadorActuacion(
+                codigo="RCO77",
+                descripcion="Número de infraestructuras culturales y turísticas apoyadas",
+                tipo="Realización",
+                meta=1,
+                unidad="unidad",
+            )
+        ],
+        tipologias=[
+            TipologiaActuacion(
+                id_dato="P1.A1",
+                titulo="Regeneración del edificio",
+                tipo="4 Patrimonio urbano, turismo y cultura",
+                descripcion="4.1 Rehabilitación y protección del patrimonio urbano",
+                importe=cents("900000"),
+                ambito_territorial="TI166",
+            ),
+            TipologiaActuacion(
+                id_dato="P1.A2",
+                titulo="Regeneración del entorno",
+                tipo="2 Gestión sostenible de los recursos y medioambiente",
+                descripcion="2.7 Lucha contra la contaminación",
+                importe=cents("100000"),
+                ambito_territorial="TI079",
+            ),
+        ],
+        climate_proofing=ClimateProofingActuacion(
+            vida_util=True, evaluacion=True, firmado=False
+        ),
+        dnsh=[DnshActuacion(subtipo="4.1", objetivos=[session.get(ObjetivoDnsh, "1")])],
+        otras_fuentes_detalle=[
+            OtraFuenteActuacion(
+                nombre="Subvención autonómica", financiacion=cents("400000")
+            )
+        ],
+        agrupaciones_pai=[
+            AgrupacionPai(id_actuacion_pai="P1.A1"),
+            AgrupacionPai(id_actuacion_pai="P1.A2"),
+        ],
+    )
+    minima = Actuacion(
+        id="P1.O2",
+        id_proyecto="PAI",
+        nombre="Programa de dinamización sociocultural",
+        estado="1",
+        descripcion="Programa cultural con asociaciones de los barrios.",
+        coste_total=cents("580800"),
+        coste_subvencionable=cents("580800"),
+        presupuesto_solicitado=cents("580800"),
+        feder_solicitado=cents("348480"),
+        presupuesto_concedido=cents("422156.89"),
+        feder_concedido=cents("253294.14"),
+        ejecutado=0,
+        iva_financiable=True,
+        porcentaje_costes_indirectos=7,
+        genera_ingresos="No",
+        concejalia="Cultura",
+    )
+    return [completa, minima]
+
+
 def main() -> int:
     if get_settings().environment == "production":
         print("No se cargan datos de prueba en producción.")
@@ -111,14 +240,19 @@ def main() -> int:
         if session.scalar(select(func.count()).select_from(Proyecto)):
             print("La base de datos ya tiene datos; no se carga nada.")
             return 1
-        session.add_all([*CONVOCATORIAS, *TEMAS, *AUE])
+        session.add_all(
+            [*CONVOCATORIAS, *TEMAS, *AUE, *ESTADOS_ACTUACION, *OBJETIVOS_DNSH]
+        )
         session.flush()
         session.add_all([*SUBTEMAS, *PROYECTOS])
+        session.flush()
+        session.add_all(actuaciones(session))
         session.commit()
 
     print(
         f"Cargados: {len(CONVOCATORIAS)} convocatoria, {len(TEMAS)} temas, "
-        f"{len(SUBTEMAS)} subtemas, {len(AUE)} AUE y {len(PROYECTOS)} proyectos."
+        f"{len(SUBTEMAS)} subtemas, {len(AUE)} AUE, {len(PROYECTOS)} proyectos "
+        "y 2 actuaciones."
     )
     return 0
 

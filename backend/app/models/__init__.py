@@ -1,3 +1,13 @@
+from app.models.actuaciones import (
+    Actuacion,
+    AgrupacionPai,
+    ClimateProofingActuacion,
+    DnshActuacion,
+    IndicadorActuacion,
+    OtraFuenteActuacion,
+    TipologiaActuacion,
+    UbicacionActuacion,
+)
 from app.models.base import Base
 from app.models.catalogos import (
     Aue,
@@ -21,10 +31,14 @@ from app.models.proyectos import (
 from app.models.usuarios import RestablecimientoContrasena, Sesion, Usuario
 
 __all__ = [
+    "Actuacion",
+    "AgrupacionPai",
     "Aue",
     "Base",
     "Cambio",
+    "ClimateProofingActuacion",
     "Convocatoria",
+    "DnshActuacion",
     "Documento",
     "DocumentoDnsh",
     "DocumentoProyecto",
@@ -32,13 +46,17 @@ __all__ = [
     "EstadoIijj",
     "HitoProyecto",
     "Importacion",
+    "IndicadorActuacion",
     "ObjetivoDnsh",
     "ObjetivoProyecto",
+    "OtraFuenteActuacion",
     "Proyecto",
     "RestablecimientoContrasena",
     "Sesion",
     "Subtema",
     "Tema",
     "TipoIijj",
+    "TipologiaActuacion",
+    "UbicacionActuacion",
     "Usuario",
 ]

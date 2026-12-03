@@ -1,4 +1,5 @@
 from datetime import date
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -11,6 +12,9 @@ from app.models.base import (
     max_length,
     not_negative,
 )
+
+if TYPE_CHECKING:
+    from app.models.actuaciones import Actuacion
 
 # Importes calculados a partir de las actuaciones y sus IIJJ, en céntimos.
 IMPORTES_CALCULADOS = (
@@ -94,6 +98,12 @@ class Proyecto(ControlColumns, Base):
     documentos: Mapped[list["DocumentoProyecto"]] = relationship(
         back_populates="proyecto",
         order_by="DocumentoProyecto.id",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    actuaciones: Mapped[list["Actuacion"]] = relationship(
+        back_populates="proyecto",
+        order_by="Actuacion.id",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
