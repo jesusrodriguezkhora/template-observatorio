@@ -1,13 +1,13 @@
 """Recalcula los campos calculados a partir de los datos cargados a mano.
 
 Se recalcula todo de una vez: son pocos registros y así nunca quedan totales
-desactualizados. El orden importa: el proyecto suma datos de sus actuaciones
-y de sus instrumentos jurídicos.
+desactualizados. El orden importa: la actuación suma importes de sus
+instrumentos jurídicos, y el proyecto suma los de sus actuaciones.
 """
 
 from datetime import date, timedelta
 
-from sqlalchemy import case, func, select, update
+from sqlalchemy import Integer, case, cast, func, select, update
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -48,7 +48,33 @@ def _update(model, **values):
     )
 
 
+def _share(amount, percent):
+    """amount × percent / 100, redondeado al céntimo (los importes van en céntimos)."""
+    return cast(func.round(amount * percent / 100.0), Integer)
+
+
 def _recalcular_actuaciones(session: Session) -> None:
+    de_actuacion = Iijj.id_actuacion == Actuacion.id
+    del_proyecto = Proyecto.id == Actuacion.id_proyecto
+    cofinanciacion = (
+        select(Proyecto.porcentaje_cofinanciacion).where(del_proyecto).scalar_subquery()
+    )
+    es_pai = select(Proyecto.es_pai).where(del_proyecto).scalar_subquery()
+    session.execute(
+        _update(
+            Actuacion,
+            coste_total=_sum(Iijj.importe_adjudicacion_con_iva, de_actuacion),
+            ejecutado=_sum(Iijj.ejecutado, de_actuacion),
+            feder_solicitado=_share(Actuacion.presupuesto_solicitado, cofinanciacion),
+            feder_concedido=_share(Actuacion.presupuesto_concedido, cofinanciacion),
+            importe_adjudicacion_pai=case(
+                (es_pai, _sum(Iijj.importe_imputado_pai, de_actuacion)),
+                else_=None,
+            ),
+        )
+    )
+
+    # Segunda pasada: usa coste_total y feder_concedido recién calculados.
     otras = _sum(
         OtraFuenteActuacion.financiacion,
         OtraFuenteActuacion.id_actuacion == Actuacion.id,
@@ -119,9 +145,7 @@ def _recalcular_proyectos(session: Session) -> None:
             presupuesto_concedido=_sum(Actuacion.presupuesto_concedido, de_proyecto),
             feder_solicitado=_sum(Actuacion.feder_solicitado, de_proyecto),
             feder_concedido=_sum(Actuacion.feder_concedido, de_proyecto),
-            presupuesto_adjudicado=_sum(
-                Iijj.importe_adjudicacion_sin_iva, *iijj_de_proyecto
-            ),
+            presupuesto_adjudicado=_sum(Actuacion.coste_total, de_proyecto),
         )
     )
     # Segunda pasada: usa los totales que acaba de escribir la primera.

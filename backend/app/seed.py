@@ -166,13 +166,8 @@ def actuaciones(session) -> list[Actuacion]:
         fecha_inicio=date(2026, 6, 12),
         fecha_fin=date(2030, 12, 31),
         descripcion="Recuperación de un conjunto histórico como espacio cultural.",
-        coste_total=cents("1500000"),
-        coste_subvencionable=cents("1500000"),
         presupuesto_solicitado=cents("1000000"),
-        feder_solicitado=cents("600000"),
         presupuesto_concedido=cents("726900"),
-        feder_concedido=cents("436140"),
-        ejecutado=cents("33797.47"),
         otras_fuentes=True,
         iva_financiable=True,
         porcentaje_costes_indirectos=7,
@@ -218,7 +213,7 @@ def actuaciones(session) -> list[Actuacion]:
         dnsh=[DnshActuacion(subtipo="4.1", objetivos=[session.get(ObjetivoDnsh, "1")])],
         otras_fuentes_detalle=[
             OtraFuenteActuacion(
-                nombre="Subvención autonómica", financiacion=cents("400000")
+                nombre="Subvención autonómica", financiacion=cents("100000")
             )
         ],
         agrupaciones_pai=[
@@ -236,11 +231,10 @@ def actuaciones(session) -> list[Actuacion]:
                 fecha_inicio=date(2022, 4, 28),
                 fecha_fin=date(2022, 8, 28),
                 adjudicatario="Estudio de arquitectura de ejemplo",
-                importe_licitacion_sin_iva=cents("600000"),
                 importe_licitacion_con_iva=cents("726000"),
-                importe_adjudicacion_sin_iva=cents("546000"),
                 importe_adjudicacion_con_iva=cents("660660"),
                 importe_imputado_pai=cents("337974.76"),
+                ejecutado=cents("33797.47"),
                 fecha_licitacion=date(2021, 11, 15),
                 fecha_adjudicacion=date(2022, 3, 1),
                 fecha_formalizado=date(2022, 4, 28),
@@ -270,13 +264,8 @@ def actuaciones(session) -> list[Actuacion]:
         nombre="Programa de dinamización sociocultural",
         estado="1",
         descripcion="Programa cultural con asociaciones de los barrios.",
-        coste_total=cents("580800"),
-        coste_subvencionable=cents("580800"),
         presupuesto_solicitado=cents("580800"),
-        feder_solicitado=cents("348480"),
         presupuesto_concedido=cents("422156.89"),
-        feder_concedido=cents("253294.14"),
-        ejecutado=0,
         iva_financiable=True,
         porcentaje_costes_indirectos=7,
         genera_ingresos="No",

@@ -4,7 +4,7 @@ export const widgets = {
     fragments: [
       { type: "info", subtitle: "Tipo de instrumento", field: "tipo", valueType: "ref", catalog: "tipos_iijj" },
       { type: "info", subtitle: "Expediente", field: "numero_expediente" },
-      { type: "info", subtitle: "Importe adjudicado (sin IVA)", field: "importe_adjudicacion_sin_iva", valueType: "currency" },
+      { type: "info", subtitle: "Importe adjudicado (con IVA)", field: "importe_adjudicacion_con_iva", valueType: "currency" },
     ],
   },
   fechas: {

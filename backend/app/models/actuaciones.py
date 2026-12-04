@@ -28,14 +28,14 @@ if TYPE_CHECKING:
 
 GENERA_INGRESOS = ("Sí", "No", "Por confirmar")
 
-# Importes manuales de la actuación, en céntimos.
+# Importes de la actuación, en céntimos (manuales y calculados).
 IMPORTES = (
     "coste_total",
-    "coste_subvencionable",
     "presupuesto_solicitado",
     "feder_solicitado",
     "presupuesto_concedido",
     "feder_concedido",
+    "importe_adjudicacion_pai",
     "ejecutado",
 )
 
@@ -97,20 +97,23 @@ class Actuacion(ControlColumns, Base):
     fecha_inicio: Mapped[date | None]
     fecha_fin: Mapped[date | None]
     descripcion: Mapped[str]
-    coste_total: Mapped[int]
-    coste_subvencionable: Mapped[int]
     presupuesto_solicitado: Mapped[int]
-    feder_solicitado: Mapped[int]
     presupuesto_concedido: Mapped[int]
-    feder_concedido: Mapped[int]
-    ejecutado: Mapped[int]
     otras_fuentes: Mapped[bool] = mapped_column(default=False)
     iva_financiable: Mapped[bool]
     porcentaje_costes_indirectos: Mapped[float]
     genera_ingresos: Mapped[str]
     concejalia: Mapped[str]
 
-    # Calculado (fase C4): solo con otras fuentes; vacío en el resto.
+    # Calculados (services/recalculo.py) a partir de los instrumentos jurídicos
+    # y del porcentaje de cofinanciación del proyecto.
+    coste_total: Mapped[int] = mapped_column(default=0)
+    feder_solicitado: Mapped[int] = mapped_column(default=0)
+    feder_concedido: Mapped[int] = mapped_column(default=0)
+    ejecutado: Mapped[int] = mapped_column(default=0)
+    # Solo proyectos PAI; vacío en el resto.
+    importe_adjudicacion_pai: Mapped[int | None]
+    # Solo con otras fuentes; vacío en el resto.
     aportacion_municipal: Mapped[int | None]
 
     proyecto: Mapped[Proyecto] = relationship(back_populates="actuaciones")

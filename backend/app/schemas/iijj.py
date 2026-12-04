@@ -24,11 +24,10 @@ class IijjOut(ApiModel):
     fecha_fin: date | None
     duracion_meses: int | None
     adjudicatario: str | None
-    importe_licitacion_sin_iva: Euros
     importe_licitacion_con_iva: Euros
-    importe_adjudicacion_sin_iva: Euros
     importe_adjudicacion_con_iva: Euros
     importe_imputado_pai: Euros
+    ejecutado: Euros
     fecha_redaccion: date | None
     fecha_licitacion: date | None
     fecha_adjudicacion: date | None

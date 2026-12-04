@@ -7,11 +7,10 @@ from app.models.actuaciones import Actuacion
 from app.models.base import Base, ControlColumns, iso_date, max_length, not_negative
 
 IMPORTES = (
-    "importe_licitacion_sin_iva",
     "importe_licitacion_con_iva",
-    "importe_adjudicacion_sin_iva",
     "importe_adjudicacion_con_iva",
     "importe_imputado_pai",
+    "ejecutado",
 )
 
 FECHAS = (
@@ -60,11 +59,10 @@ class Iijj(ControlColumns, Base):
     adjudicatario: Mapped[str | None]
 
     # Importes en céntimos. importe_imputado_pai: solo proyectos PAI.
-    importe_licitacion_sin_iva: Mapped[int | None]
     importe_licitacion_con_iva: Mapped[int | None]
-    importe_adjudicacion_sin_iva: Mapped[int | None]
     importe_adjudicacion_con_iva: Mapped[int | None]
     importe_imputado_pai: Mapped[int | None]
+    ejecutado: Mapped[int | None]
 
     # Fechas de cada paso de la tramitación.
     fecha_redaccion: Mapped[date | None]

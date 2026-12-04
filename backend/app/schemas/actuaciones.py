@@ -60,11 +60,11 @@ class ActuacionOut(ApiModel):
     fecha_fin: date | None
     descripcion: str
     coste_total: Euros
-    coste_subvencionable: Euros
     presupuesto_solicitado: Euros
     feder_solicitado: Euros
     presupuesto_concedido: Euros
     feder_concedido: Euros
+    importe_adjudicacion_pai: Euros
     ejecutado: Euros
     otras_fuentes: bool
     iva_financiable: bool
