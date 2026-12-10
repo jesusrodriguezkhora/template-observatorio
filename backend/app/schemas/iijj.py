@@ -31,7 +31,6 @@ class IijjOut(ApiModel):
     fecha_licitacion: date | None
     fecha_adjudicacion: date | None
     fecha_formalizado: date | None
-    fecha_ejecucion: date | None
     fecha_modificado: date | None
     fecha_finalizacion: date | None
 
