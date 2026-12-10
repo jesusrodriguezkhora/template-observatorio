@@ -11,4 +11,5 @@ export const API_RESOURCES = Object.freeze({
   proyectos: "proyectos",
   actuaciones: "actuaciones",
   instrumentos: "iijj",
+  aue: "aue",
 });

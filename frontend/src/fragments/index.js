@@ -16,6 +16,8 @@ import { validatePoints } from "../map/validateMap";
 import StatsFragment from "./StatsFragment";
 import { isStatEmpty, statsValueDefs, validateStats } from "./statsLayout";
 import { CHART_TYPES } from "../charts";
+import IconsFragment from "./IconsFragment";
+import { validateIcons } from "./iconItems";
 
 const TITLE_SLOTS = ["image", "overline", "title", "subtitle"];
 
@@ -94,6 +96,13 @@ export const FRAGMENT_TYPES = Object.freeze({
         : [],
     isEmpty: isListEmpty,
     validate: validateList,
+  },
+  icons: {
+    Fragment: IconsFragment,
+    requires: ["field", "catalog"],
+    valueDefs: (fragment) => [toListValueDef(fragment)],
+    isEmpty: isListEmpty,
+    validate: validateIcons,
   },
   chart: {
     Fragment: ChartFragment,

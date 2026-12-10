@@ -23,6 +23,7 @@ export const widgets = {
       { type: "info", subtitle: "Programa / plan", field: "programa" },
       { type: "info", subtitle: "Descripción", field: "descripcion" },
       { type: "list", subtitle: "Objetivos", field: "objetivos", badge: "orden", text: "descripcion", hideIfEmpty: true },
+      { type: "icons", subtitle: "Objetivos estratégicos (AUE)", field: "aue", catalog: "aue", hideIfEmpty: true },
     ],
   },
   presupuesto: {

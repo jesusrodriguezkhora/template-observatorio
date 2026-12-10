@@ -23,6 +23,9 @@ export function validateCatalogs(catalogs, entitiesByKey) {
     if (catalog.linkField !== undefined && typeof catalog.linkField !== "string") {
       errors.push(`${where}: "linkField" debe ser el nombre de un campo`);
     }
+    if (catalog.image !== undefined && typeof catalog.image !== "string") {
+      errors.push(`${where}: "image" debe ser una ruta con {id}, por ejemplo "/aue/{id}.svg"`);
+    }
     if (catalog.colors !== undefined) {
       const { background, text } = catalog.colors ?? {};
       if (typeof background !== "string" || typeof text !== "string") {

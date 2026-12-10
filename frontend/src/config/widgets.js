@@ -19,6 +19,11 @@ export const WIDGET_CONFIG = Object.freeze({
     badgeRadius: 1,
     badgeMinWidth: 40,
   },
+  icons: {
+    size: 56,
+    gap: 1.5,
+    borderRadius: "0%",
+  },
   title: {
     imageWidth: "30%",
     imageAspectRatio: "16 / 10",
