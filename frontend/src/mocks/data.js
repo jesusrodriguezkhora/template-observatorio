@@ -149,7 +149,10 @@ export const MOCK_DB = Object.freeze({
       hitos: [
         { id: 1, titulo: "Fin de la redacción de proyectos", fecha_fin: "2026-12-31", descripcion: "" },
       ],
-      documentos: [],
+      documentos: [
+        { id: 1, titulo: "Plan de actuación integrado", enlace: "https://www.example.com/plan.pdf" },
+        { id: 2, titulo: "Memoria técnica (pendiente de publicar)", enlace: null },
+      ],
       temas: ["2", "3"],
       subtemas: ["2", "3"],
       aue: ["OE2", "OE3", "OE6", "OE7"],

@@ -31,6 +31,7 @@ function getInlineItems(fragment, record) {
     id: String(row?.id ?? index),
     badge: getBadge(fragment, row, index),
     text: row?.[fragment.text] ?? "",
+    href: fragment.link ? row?.[fragment.link] || null : null,
     background: null,
     color: null,
   }));
@@ -51,6 +52,7 @@ export function getListItems(fragment, record, lookups) {
       id,
       badge: getBadge(fragment, row, index),
       text: row ? row[fragment.text ?? source.displayField] : id,
+      href: null,
       background: colorFields ? row?.[colorFields.background] : null,
       color: colorFields ? row?.[colorFields.text] : null,
     };
@@ -68,7 +70,10 @@ export function validateList(fragment) {
       'sin "entity" ni "catalog", la lista necesita "text" (campo de cada elemento)',
     );
   }
-  for (const option of ["badge", "text"]) {
+  if (fragment.link !== undefined && getRefSourceKey(fragment)) {
+    errors.push('"link" solo vale para listas sin "entity" ni "catalog"');
+  }
+  for (const option of ["badge", "text", "link"]) {
     if (
       fragment[option] !== undefined &&
       typeof fragment[option] !== "string"

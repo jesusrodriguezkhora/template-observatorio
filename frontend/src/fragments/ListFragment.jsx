@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Link, Typography } from "@mui/material";
 import { WIDGET_CONFIG } from "../config/widgets";
 import FragmentSubtitle from "./FragmentSubtitle";
 import { getListItems } from "./listItems";
@@ -53,7 +53,18 @@ function ListFragment({ fragment, record, lookups }) {
                 </Box>
               )}
               <Typography component="span" variant={WIDGET_CONFIG.textVariant}>
-                {item.text}
+                {item.href ? (
+                  <Link
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    underline="hover"
+                  >
+                    {item.text}
+                  </Link>
+                ) : (
+                  item.text
+                )}
               </Typography>
             </Box>
           ))}

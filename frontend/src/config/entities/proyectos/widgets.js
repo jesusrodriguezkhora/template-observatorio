@@ -146,6 +146,12 @@ export const widgets = {
       },
     ],
   },
+  documentos: {
+    title: "Documentos y enlaces",
+    fragments: [
+      { type: "list", field: "documentos", text: "titulo", link: "enlace", hideIfEmpty: true },
+    ],
+  },
   cronograma: {
     title: "Cronograma de actuaciones",
     fragments: [

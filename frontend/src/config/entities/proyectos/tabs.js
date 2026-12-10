@@ -20,6 +20,9 @@ export const tabs = [
       {
         columns: [{ widgets: ["cronograma"] }],
       },
+      {
+        columns: [{ widgets: ["documentos"] }],
+      },
     ],
   },
   { key: "actuaciones", label: "Actuaciones", type: "related", entity: "actuaciones" },
