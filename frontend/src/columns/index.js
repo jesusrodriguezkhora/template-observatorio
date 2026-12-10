@@ -1,5 +1,6 @@
 import TextCell from "./TextCell";
 import LinkCell from "./LinkCell";
+import UrlCell from "./UrlCell";
 import RefCell from "./RefCell";
 import DateCell from "./DateCell";
 import CurrencyCell from "./CurrencyCell";
@@ -27,6 +28,13 @@ export const DEFAULT_COLUMN_TYPE = "text";
 export const COLUMN_TYPES = Object.freeze({
   text: { Cell: TextCell },
   link: { Cell: LinkCell },
+  url: {
+    Cell: UrlCell,
+    validate: (column) =>
+      column.linkText !== undefined && typeof column.linkText !== "string"
+        ? ['"linkText" debe ser un texto']
+        : [],
+  },
   ref: {
     Cell: RefCell,
     requiresOneOf: ["entity", "catalog"],

@@ -16,7 +16,7 @@ export const CHART_CONFIG = Object.freeze({
   donut: {
     size: 140,
     thickness: 18,
-    centerVariant: "h5",
+    centerVariant: "h6",
   },
   goal: {
     barHeight: 8,

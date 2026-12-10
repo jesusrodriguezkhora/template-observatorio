@@ -23,7 +23,14 @@ export const widgets = {
       { type: "info", subtitle: "Programa / plan", field: "programa" },
       { type: "info", subtitle: "Descripción", field: "descripcion" },
       { type: "list", subtitle: "Objetivos", field: "objetivos", badge: "orden", text: "descripcion", hideIfEmpty: true },
-      { type: "icons", subtitle: "Objetivos estratégicos (AUE)", field: "aue", catalog: "aue", hideIfEmpty: true },
+      { type: "info", subtitle: "Temas", field: "temas", valueType: "chips", catalog: "temas", hideIfEmpty: true },
+      { type: "info", subtitle: "Subtemas", field: "subtemas", valueType: "chips", catalog: "subtemas", hideIfEmpty: true },
+    ],
+  },
+  aue: {
+    title: "Objetivos estratégicos (AUE)",
+    fragments: [
+      { type: "icons", field: "aue", catalog: "aue", hideIfEmpty: true },
     ],
   },
   presupuesto: {
@@ -59,6 +66,15 @@ export const widgets = {
         rows: [
           { label: "Fecha de inicio", field: "fecha_inicio", valueType: "date" },
           { label: "Fecha de fin", field: "fecha_fin", valueType: "date" },
+          { label: "Fecha de resolución", field: "fecha_resolucion", valueType: "date", hideIfEmpty: true },
+          {
+            label: "Resolución de concesión",
+            field: "enlace_resolucion",
+            valueType: "url",
+            linkText: "Ver resolución",
+            color: "primary.main",
+            hideIfEmpty: true,
+          },
         ],
       },
     ],
@@ -79,31 +95,6 @@ export const widgets = {
           color: "color",
         },
       },
-      {
-        type: "chart",
-        chart: "donut",
-        subtitle: "Reparto por tipo",
-        total: "presupuesto_solicitado",
-        valueType: "currency",
-        centerCaption: "Solicitado",
-        remainderLabel: "Sin tipología",
-        parts: { field: "tipologias", value: "importe", label: ["id_dato", "titulo"] },
-        hideIfEmpty: true,
-      },
-      {
-        type: "chart",
-        chart: "donut",
-        subtitle: "Ejecución por actuación",
-        total: "presupuesto_concedido",
-        valueType: "currency",
-        remainderLabel: "Pendiente de ejecutar",
-        parts: { entity: "actuaciones", value: "ejecutado" },
-        center: {
-          field: "porcentaje_ejecucion",
-          valueType: "percent",
-          caption: "Ejecutado",
-        },
-      },
     ],
   },
   financiacion: {
@@ -112,24 +103,19 @@ export const widgets = {
       {
         type: "keyvalue",
         rows: [
+          { label: "Convocatoria", field: "convocatoria" },
+          { label: "% Cofinanciación", field: "porcentaje_cofinanciacion", valueType: "percent" },
+        ],
+      },
+      {
+        type: "keyvalue",
+        rows: [
           { label: "Presupuesto solicitado", field: "presupuesto_solicitado", valueType: "currency" },
           { label: "Presupuesto concedido", field: "presupuesto_concedido", valueType: "currency", color: "primary.main" },
           { label: "FEDER concedido", field: "feder_concedido", valueType: "currency" },
           { label: "Ejecutado (pagado)", field: "presupuesto_ejecutado", valueType: "currency", color: "success.main" },
           { label: "IVA financiable", field: "iva_financiable", valueType: "boolean" },
-        ],
-      },
-      {
-        type: "keyvalue",
-        rows: [
           { label: "Pendiente de justificar", field: "pendiente_justificar", valueType: "currency", color: "error.main", hideIfEmpty: true },
-        ],
-      },
-      {
-        type: "keyvalue",
-        rows: [
-          { label: "% Cofinanciación", field: "porcentaje_cofinanciacion", valueType: "percent" },
-          { label: "% Ejecución", field: "porcentaje_ejecucion", valueType: "percent" },
         ],
       },
       {
@@ -154,6 +140,32 @@ export const widgets = {
         showValues: "percent",
         remainderLabel: "Sin asignar",
         parts: { entity: "actuaciones", value: "presupuesto_concedido" },
+      },
+      {
+        type: "chart",
+        chart: "donut",
+        subtitle: "Reparto por tipo",
+        total: "presupuesto_solicitado",
+        valueType: "currency",
+        centerCaption: "Solicitado",
+        remainderLabel: "Sin tipología",
+        parts: { field: "tipologias", value: "importe", label: ["id_dato", "titulo"] },
+        hideIfEmpty: true,
+      },
+      {
+        type: "chart",
+        chart: "donut",
+        subtitle: "Ejecución por actuación",
+        hideIfField: "tipologias",
+        total: "presupuesto_concedido",
+        valueType: "currency",
+        remainderLabel: "Pendiente de ejecutar",
+        parts: { entity: "actuaciones", value: "ejecutado" },
+        center: {
+          field: "porcentaje_ejecucion",
+          valueType: "percent",
+          caption: "Ejecutado",
+        },
       },
     ],
   },
