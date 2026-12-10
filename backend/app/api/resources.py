@@ -96,6 +96,9 @@ RESOURCES: dict[str, Resource] = {
             selectinload(Proyecto.objetivos),
             selectinload(Proyecto.hitos),
             selectinload(Proyecto.documentos),
+            selectinload(Proyecto.actuaciones).options(
+                *ACTUACION_LIST_OPTIONS, selectinload(Actuacion.tipologias)
+            ),
         ),
     ),
     "actuaciones": Resource(

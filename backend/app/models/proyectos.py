@@ -1,3 +1,5 @@
+import re
+
 from datetime import date
 from typing import TYPE_CHECKING
 
@@ -15,6 +17,7 @@ from app.models.base import (
 
 if TYPE_CHECKING:
     from app.models.actuaciones import Actuacion
+    from app.models.catalogos import Aue, Subtema, Tema
 
 # Importes calculados a partir de las actuaciones y sus IIJJ, en céntimos.
 IMPORTES_CALCULADOS = (
@@ -25,6 +28,11 @@ IMPORTES_CALCULADOS = (
     "feder_concedido",
     "presupuesto_adjudicado",
 )
+
+
+def _orden_natural(id_: str) -> list:
+    """Ordena los ids con números por su valor: OE2 antes que OE10."""
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", id_)]
 
 
 class Proyecto(ControlColumns, Base):
@@ -107,6 +115,45 @@ class Proyecto(ControlColumns, Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    
+    # Lo que el proyecto reúne de sus actuaciones (sin repetir, por id). Para
+    # la ficha: hay que cargar actuaciones con estas relaciones.
+    def _de_actuaciones(self, relacion: str) -> list:
+        unicos = {
+            item.id: item
+            for actuacion in self.actuaciones
+            for item in getattr(actuacion, relacion)
+        }
+        return [unicos[id_] for id_ in sorted(unicos, key=_orden_natural)]
+
+    @property
+    def temas(self) -> list["Tema"]:
+        return self._de_actuaciones("temas")
+
+    @property
+    def subtemas(self) -> list["Subtema"]:
+        return self._de_actuaciones("subtemas")
+
+    @property
+    def aue(self) -> list["Aue"]:
+        return self._de_actuaciones("aue")
+
+    @property
+    def tipologias(self) -> list[dict]:
+        """Tipologías de sus actuaciones por id_dato: los ámbitos se suman."""
+        por_dato: dict[str, dict] = {}
+        for actuacion in self.actuaciones:
+            for tipologia in actuacion.tipologias:
+                dato = por_dato.setdefault(
+                    tipologia.id_dato,
+                    {
+                        "id_dato": tipologia.id_dato,
+                        "titulo": tipologia.titulo,
+                        "importe": 0,
+                    },
+                )
+                dato["importe"] += tipologia.importe
+        return [por_dato[id_dato] for id_dato in sorted(por_dato, key=_orden_natural)]
 
 
 class ObjetivoProyecto(ControlColumns, Base):

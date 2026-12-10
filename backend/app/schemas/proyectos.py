@@ -1,6 +1,6 @@
 from datetime import date
 
-from app.schemas.types import ApiModel, Euros
+from app.schemas.types import ApiModel, Euros, Ids
 
 
 class ObjetivoProyectoOut(ApiModel):
@@ -13,6 +13,12 @@ class HitoProyectoOut(ApiModel):
     titulo: str
     fecha_fin: date
     descripcion: str
+
+
+class TipologiaProyectoOut(ApiModel):
+    id_dato: str
+    titulo: str
+    importe: Euros
 
 
 class DocumentoProyectoOut(ApiModel):
@@ -53,3 +59,8 @@ class ProyectoDetalleOut(ProyectoOut):
     objetivos: list[ObjetivoProyectoOut]
     hitos: list[HitoProyectoOut]
     documentos: list[DocumentoProyectoOut]
+    # Reunidos de sus actuaciones.
+    temas: Ids
+    subtemas: Ids
+    aue: Ids
+    tipologias: list[TipologiaProyectoOut]
