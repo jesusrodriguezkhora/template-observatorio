@@ -156,7 +156,10 @@ export const MOCK_DB = Object.freeze({
       temas: ["2", "3"],
       subtemas: ["2", "3"],
       aue: ["OE2", "OE3", "OE6", "OE7"],
-      tipologias: [],
+      tipologias: [
+        { id_dato: "P1.A1", titulo: "Peatonalización de la calle Mayor", importe: 9160245.72 },
+        { id_dato: "P1.A2", titulo: "Rehabilitación del mercado", importe: 5110450.29 },
+      ],
     },
     {
       id: "P2",

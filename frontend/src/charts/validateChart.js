@@ -45,6 +45,26 @@ function validateRelatedParts(parts) {
   return errors;
 }
 
+function validateInlineParts(parts) {
+  const errors = [];
+  if (parts.entity !== undefined) {
+    errors.push('usa "field" (lista del registro) o "entity", no los dos');
+  }
+  for (const option of ["field", "value"]) {
+    if (typeof parts[option] !== "string") {
+      errors.push(`"parts.${option}" debe ser el nombre de un campo`);
+    }
+  }
+  const labels = [parts.label].flat();
+  if (labels.length === 0 || labels.some((label) => typeof label !== "string")) {
+    errors.push('"parts.label" debe ser un campo o una lista de campos');
+  }
+  if (parts.color !== undefined && typeof parts.color !== "string") {
+    errors.push('"color" debe ser el nombre de un campo');
+  }
+  return errors;
+}
+
 function validateParts(parts) {
   if (Array.isArray(parts)) {
     if (parts.length === 0) {
@@ -57,9 +77,13 @@ function validateParts(parts) {
     );
   }
    if (parts && typeof parts === "object") {
-    return validateRelatedParts(parts);
+    return parts.field !== undefined
+      ? validateInlineParts(parts)
+      : validateRelatedParts(parts);
   }
-  return ['"parts" debe ser una lista de campos o { entity, value }'];
+  return [
+    '"parts" debe ser una lista de campos, { entity, value } o { field, value, label }',
+  ];
 }
 
 export function validateDistribution(chart) {

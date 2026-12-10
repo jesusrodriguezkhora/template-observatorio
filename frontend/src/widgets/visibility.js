@@ -1,4 +1,5 @@
 import { getFragmentType } from "../fragments";
+import { isEmptyValue } from "../columns/helpers";
 
 export function getVisibleFragments(widget, record, canAccess) {
   if (!canAccess(widget.roles)) {
@@ -9,6 +10,11 @@ export function getVisibleFragments(widget, record, canAccess) {
     .map((fragment, index) => ({ fragment, key: `${fragment.type}-${index}` }))
     .filter(({ fragment }) => {
       if (!canAccess(fragment.roles)) {
+        return false;
+      }
+      // Se oculta si el registro tiene datos en ese campo (la alternativa a
+      // otro fragmento que solo sale cuando los tiene).
+      if (fragment.hideIfField && !isEmptyValue(record[fragment.hideIfField])) {
         return false;
       }
       if (fragment.hideIfEmpty) {

@@ -21,6 +21,22 @@ export function getFieldParts(parts, record) {
   }));
 }
 
+// Partes desde una lista del propio registro: una por elemento.
+export function getInlineParts(parts, record) {
+  const rows = Array.isArray(record[parts.field]) ? record[parts.field] : [];
+  const labelFields = [parts.label].flat();
+  return rows.map((row, index) => ({
+    key: `row-${index}`,
+    label: labelFields
+      .map((field) => row[field])
+      .filter((value) => !isEmptyValue(value))
+      .join(" · "),
+    value: toNumber(row[parts.value]),
+    color: (parts.color && row[parts.color]) || null,
+    slot: index,
+  }));
+}
+
 export function getRowParts(parts, rows, displayField) {
   return rows.map((row, index) => ({
     key: String(row.id),

@@ -82,6 +82,17 @@ export const widgets = {
       {
         type: "chart",
         chart: "donut",
+        subtitle: "Reparto por tipo",
+        total: "presupuesto_solicitado",
+        valueType: "currency",
+        centerCaption: "Solicitado",
+        remainderLabel: "Sin tipología",
+        parts: { field: "tipologias", value: "importe", label: ["id_dato", "titulo"] },
+        hideIfEmpty: true,
+      },
+      {
+        type: "chart",
+        chart: "donut",
         subtitle: "Ejecución por actuación",
         total: "presupuesto_concedido",
         valueType: "currency",

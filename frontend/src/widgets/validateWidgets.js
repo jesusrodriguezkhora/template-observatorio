@@ -37,6 +37,10 @@ function validateFragment(fragment, where, byKey) {
     errors.push(`${where}: el tipo "${fragment.type}" no admite hideIfEmpty`);
   }
 
+  if (fragment.hideIfField !== undefined && typeof fragment.hideIfField !== "string") {
+    errors.push(`${where}: "hideIfField" debe ser el nombre de un campo`);
+  }
+
   errors.push(...(fragmentType.validate?.(fragment) ?? []).map((message) => `${where}: ${message}`));
 
   const valueDefs = fragmentType.valueDefs?.(fragment) ?? [];

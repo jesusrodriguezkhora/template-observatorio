@@ -1,14 +1,23 @@
 import { CHART_CONFIG } from "../config/charts";
 import { getEntity } from "../entities/registry";
 import { loadCatalog, loadRelatedRows } from "../entities/queries";
-import { getFieldParts, getGroupedParts, getRowParts } from "./distribution";
+import {
+  getFieldParts,
+  getGroupedParts,
+  getInlineParts,
+  getRowParts,
+} from "./distribution";
 
+// Partes que salen del propio registro (sin pedir nada a la API): una lista
+// de campos o { field, value, label } con una lista del registro.
 export function hasFieldParts(chart) {
-  return Array.isArray(chart.parts);
+  return Array.isArray(chart.parts) || chart.parts?.field !== undefined;
 }
 
 export function getChartFieldParts(chart, record) {
-  return getFieldParts(chart.parts, record);
+  return Array.isArray(chart.parts)
+    ? getFieldParts(chart.parts, record)
+    : getInlineParts(chart.parts, record);
 }
 
 export function getRowPartsKey(chart) {
