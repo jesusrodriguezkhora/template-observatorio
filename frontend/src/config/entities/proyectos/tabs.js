@@ -13,7 +13,7 @@ export const tabs = [
       {
         columns: [
           { size: 1, widgets: ["responsable", "avance"] },
-          { size: 1, widgets: ["informacion", "fechas"] },
+          { size: 1, widgets: ["informacion", "fechas", "hitos"] },
           { size: 1, widgets: ["financiacion"] },
         ],
       },

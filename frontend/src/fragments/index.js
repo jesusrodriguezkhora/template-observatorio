@@ -18,6 +18,8 @@ import { isStatEmpty, statsValueDefs, validateStats } from "./statsLayout";
 import { CHART_TYPES } from "../charts";
 import IconsFragment from "./IconsFragment";
 import { validateIcons } from "./iconItems";
+import MilestoneFragment from "./MilestoneFragment";
+import { isMilestoneEmpty, validateMilestone } from "./milestone";
 
 const TITLE_SLOTS = ["image", "overline", "title", "subtitle"];
 
@@ -103,6 +105,12 @@ export const FRAGMENT_TYPES = Object.freeze({
     valueDefs: (fragment) => [toListValueDef(fragment)],
     isEmpty: isListEmpty,
     validate: validateIcons,
+  },
+  milestone: {
+    Fragment: MilestoneFragment,
+    requires: ["field", "date"],
+    isEmpty: isMilestoneEmpty,
+    validate: validateMilestone,
   },
   chart: {
     Fragment: ChartFragment,

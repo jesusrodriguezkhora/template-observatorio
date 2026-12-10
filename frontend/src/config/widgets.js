@@ -24,6 +24,13 @@ export const WIDGET_CONFIG = Object.freeze({
     gap: 1.5,
     borderRadius: "0%",
   },
+  milestone: {
+    dateFormat: "long",
+    chipColor: "warning",
+    padding: 2,
+    borderRadius: 2,
+    backgroundAlpha: 0.08,
+  },
   title: {
     imageWidth: "30%",
     imageAspectRatio: "16 / 10",

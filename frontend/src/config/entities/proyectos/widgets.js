@@ -146,6 +146,19 @@ export const widgets = {
       },
     ],
   },
+  hitos: {
+    title: "Próximo hito",
+    fragments: [
+      {
+        type: "milestone",
+        field: "hitos",
+        date: "fecha_fin",
+        title: "titulo",
+        text: "descripcion",
+        hideIfEmpty: true,
+      },
+    ],
+  },
   documentos: {
     title: "Documentos y enlaces",
     fragments: [
