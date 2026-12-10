@@ -31,7 +31,7 @@ class TipologiaActuacionOut(ApiModel):
 class ClimateProofingOut(ApiModel):
     vida_util: bool
     evaluacion: bool
-    firmado: bool
+    firmado: bool | None
     documento: str | None
 
 

@@ -4,11 +4,10 @@ from app.schemas.types import ApiModel, Euros
 
 
 class TipologiaIijjOut(ApiModel):
-    id_dato: str
     titulo: str
     tipo: str
-    descripcion: str
-    importe: Euros
+    importe: Euros | None
+    ambito_territorial: str | None
 
 
 class IijjOut(ApiModel):
@@ -17,8 +16,8 @@ class IijjOut(ApiModel):
     nombre: str
     tipo: str
     estado: str
-    numero_expediente: str
-    descripcion: str
+    numero_expediente: str | None
+    descripcion: str | None
     enlace_placsp: str | None
     fecha_inicio: date | None
     fecha_fin: date | None

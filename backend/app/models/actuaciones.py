@@ -137,7 +137,7 @@ class Actuacion(ControlColumns, Base):
         passive_deletes=True,
     )
     tipologias: Mapped[list["TipologiaActuacion"]] = relationship(
-        order_by="TipologiaActuacion.id_dato",
+        order_by="TipologiaActuacion.id",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
@@ -220,7 +220,11 @@ class TipologiaActuacion(ControlColumns, Base):
         not_negative("porcentaje"),
     )
 
-    id_dato: Mapped[str] = mapped_column(String, primary_key=True)
+    # Una actuación PAI (id_dato) puede repartirse en varios ámbitos
+    # territoriales: en el Excel no se repite id_dato + ambito_territorial. El id
+    # lo pone la base de datos porque ambito_territorial puede ir vacío.
+    id: Mapped[int] = mapped_column(primary_key=True)
+    id_dato: Mapped[str] = mapped_column(String, index=True)
     id_actuacion: Mapped[str] = actuacion_fk(primary_key=False)
     titulo: Mapped[str]
     tipo: Mapped[str]
@@ -244,7 +248,8 @@ class ClimateProofingActuacion(ControlColumns, Base):
     id_actuacion: Mapped[str] = actuacion_fk()
     vida_util: Mapped[bool]
     evaluacion: Mapped[bool]
-    firmado: Mapped[bool]
+    # Obligatorio si evaluacion es Sí (lo comprueba la validación del Excel).
+    firmado: Mapped[bool | None]
     documento: Mapped[str | None]
 
 
@@ -269,7 +274,7 @@ dnsh_objetivos_actuacion = Table(
 
 class DnshActuacion(ControlColumns, Base):
     __tablename__ = "dnsh_actuacion"
-    __table_args__ = (max_length("subtipo", 10),)
+    __table_args__ = (max_length("subtipo", 200),)
 
     id_actuacion: Mapped[str] = actuacion_fk()
     subtipo: Mapped[str] = mapped_column(String, primary_key=True)

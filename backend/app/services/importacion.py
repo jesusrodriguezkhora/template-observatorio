@@ -97,7 +97,7 @@ def _dnsh(rows: list[ParsedRow]) -> dict[Any, Rows]:
     objetivos: Rows = []
     for row in rows:
         values = dict(row.values)
-        for id_objetivo in values.pop("objetivos"):
+        for id_objetivo in values.pop("objetivos") or []:
             objetivos.append(
                 {
                     "id_actuacion": values["id_actuacion"],

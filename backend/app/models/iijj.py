@@ -20,7 +20,6 @@ FECHAS = (
     "fecha_licitacion",
     "fecha_adjudicacion",
     "fecha_formalizado",
-    "fecha_ejecucion",
     "fecha_modificado",
     "fecha_finalizacion",
 )
@@ -30,7 +29,7 @@ class Iijj(ControlColumns, Base):
     __tablename__ = "iijj"
     __table_args__ = (
         max_length("id", 10),
-        max_length("nombre", 200),
+        max_length("nombre", 500),
         max_length("numero_expediente", 30),
         max_length("descripcion", 1000),
         max_length("adjudicatario", 200),
@@ -51,8 +50,8 @@ class Iijj(ControlColumns, Base):
     estado: Mapped[str] = mapped_column(
         ForeignKey("estados_iijj.id", ondelete="RESTRICT"), index=True
     )
-    numero_expediente: Mapped[str]
-    descripcion: Mapped[str]
+    numero_expediente: Mapped[str | None]
+    descripcion: Mapped[str | None]
     enlace_placsp: Mapped[str | None]
     fecha_inicio: Mapped[date | None]
     fecha_fin: Mapped[date | None]
@@ -69,7 +68,6 @@ class Iijj(ControlColumns, Base):
     fecha_licitacion: Mapped[date | None]
     fecha_adjudicacion: Mapped[date | None]
     fecha_formalizado: Mapped[date | None]
-    fecha_ejecucion: Mapped[date | None]
     fecha_modificado: Mapped[date | None]
     fecha_finalizacion: Mapped[date | None]
 
@@ -78,7 +76,7 @@ class Iijj(ControlColumns, Base):
 
     actuacion: Mapped[Actuacion] = relationship(back_populates="iijj")
     tipologias: Mapped[list["TipologiaIijj"]] = relationship(
-        order_by="TipologiaIijj.id_dato",
+        order_by="TipologiaIijj.id",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
@@ -87,18 +85,19 @@ class Iijj(ControlColumns, Base):
 class TipologiaIijj(ControlColumns, Base):
     __tablename__ = "tipologias_iijj"
     __table_args__ = (
-        max_length("id_dato", 10),
         max_length("titulo", 200),
         max_length("tipo", 200),
-        max_length("descripcion", 1000),
+        max_length("ambito_territorial", 200),
         not_negative("importe"),
     )
 
+    # En el Excel no se repite id_iijj + tipo + ambito_territorial; el id lo pone
+    # la base de datos porque ambito_territorial puede ir vacío.
+    id: Mapped[int] = mapped_column(primary_key=True)
     id_iijj: Mapped[str] = mapped_column(
-        ForeignKey("iijj.id", ondelete="CASCADE"), primary_key=True
+        ForeignKey("iijj.id", ondelete="CASCADE"), index=True
     )
-    id_dato: Mapped[str] = mapped_column(String, primary_key=True)
     titulo: Mapped[str]
     tipo: Mapped[str]
-    descripcion: Mapped[str]
-    importe: Mapped[int]
+    importe: Mapped[int | None]
+    ambito_territorial: Mapped[str | None]

@@ -37,6 +37,9 @@ class Sheet:
     key: tuple[str, ...] = ()
     calculated: tuple[str, ...] = ()
     checks: tuple[RowCheck, ...] = ()
+    # Columna con el nombre legible: las referencias a esta hoja aceptan el id
+    # o este nombre (sin distinguir mayúsculas, tildes ni singular/plural).
+    titles: str | None = None
 
 
 @dataclass(frozen=True)
@@ -50,6 +53,17 @@ def dates_in_order(start: str, end: str) -> RowCheck:
     def check(row: dict[str, Any]) -> str | None:
         if row.get(start) and row.get(end) and row[end] < row[start]:
             return f"{end} es anterior a {start}"
+        return None
+
+    return check
+
+
+def required_if(column: str, condition: str) -> RowCheck:
+    """column es obligatorio cuando condition es Sí."""
+
+    def check(row: dict[str, Any]) -> str | None:
+        if row.get(condition) and row.get(column) is None:
+            return f"{column} es obligatorio si {condition} es Sí"
         return None
 
     return check
@@ -115,6 +129,7 @@ AUXILIAR = Workbook(
                 Column("color", p.hex_color()),
             ),
             key=("id",),
+            titles="titulo",
         ),
         Sheet(
             "EstadosActuacion",
@@ -124,6 +139,7 @@ AUXILIAR = Workbook(
                 Column("color", p.hex_color()),
             ),
             key=("id",),
+            titles="titulo",
         ),
         Sheet(
             "EstadosIIJJ",
@@ -133,6 +149,7 @@ AUXILIAR = Workbook(
                 Column("color", p.hex_color()),
             ),
             key=("id",),
+            titles="titulo",
         ),
         Sheet("Convocatorias", (required("id", p.text(50)),), key=("id",)),
         Sheet(
@@ -227,7 +244,7 @@ ACTUACIONES = Workbook(
                 required("id", p.text(10)),
                 required("id_proyecto", p.text(10), ref="Proyectos"),
                 required("nombre", p.text(200)),
-                required("estado", p.text(10), ref="EstadosActuacion"),
+                required("estado", p.text(100), ref="EstadosActuacion"),
                 Column("operacion_destacada", p.boolean(), default=False),
                 Column("fecha_inicio", p.date_()),
                 Column("fecha_fin", p.date_()),
@@ -286,7 +303,7 @@ ACTUACIONES = Workbook(
                 required("importe", p.money()),
                 Column("ambito_territorial", p.text(200)),
             ),
-            key=("id_dato",),
+            key=("id_dato", "ambito_territorial"),
             calculated=("porcentaje",),
         ),
         Sheet(
@@ -295,17 +312,18 @@ ACTUACIONES = Workbook(
                 required("id_actuacion", p.text(10), ref="Actuaciones"),
                 required("vida_util", p.boolean()),
                 required("evaluacion", p.boolean()),
-                required("firmado", p.boolean()),
+                Column("firmado", p.boolean()),
                 Column("documento", p.text(200)),
             ),
             key=("id_actuacion",),
+            checks=(required_if("firmado", "evaluacion"),),
         ),
         Sheet(
             "DNSHActuacion",
             (
                 required("id_actuacion", p.text(10), ref="Actuaciones"),
-                required("subtipo", p.text(10)),
-                required("objetivos", p.text_list(10), ref="ObjetivosDNSH"),
+                required("subtipo", p.text(200)),
+                Column("objetivos", p.text_list(10), ref="ObjetivosDNSH", default=[]),
             ),
             key=("id_actuacion", "subtipo"),
         ),
@@ -331,18 +349,17 @@ IIJJ = Workbook(
             (
                 required("id", p.text(10)),
                 required("id_actuacion", p.text(10), ref="Actuaciones"),
-                required("nombre", p.text(200)),
-                required("tipo", p.text(10), ref="TipoIIJJ"),
-                required("estado", p.text(10), ref="EstadosIIJJ"),
+                required("nombre", p.text(500)),
+                required("tipo", p.text(100), ref="TipoIIJJ"),
+                required("estado", p.text(100), ref="EstadosIIJJ"),
                 Column("fecha_redaccion", p.date_()),
                 Column("fecha_licitacion", p.date_()),
                 Column("fecha_adjudicacion", p.date_()),
                 Column("fecha_formalizado", p.date_()),
-                Column("fecha_ejecucion", p.date_()),
                 Column("fecha_modificado", p.date_()),
                 Column("fecha_finalizacion", p.date_()),
-                required("numero_expediente", p.text(30)),
-                required("descripcion", p.text(1000)),
+                Column("numero_expediente", p.text(30)),
+                Column("descripcion", p.text(1000)),
                 Column("enlace_placsp", p.text()),
                 Column("fecha_inicio", p.date_()),
                 Column("fecha_fin", p.date_()),
@@ -360,13 +377,12 @@ IIJJ = Workbook(
             "TipologiasIIJJ",
             (
                 required("id_iijj", p.text(10), ref="IIJJ"),
-                required("id_dato", p.text(10)),
                 required("titulo", p.text(200)),
                 required("tipo", p.text(200)),
-                required("descripcion", p.text(1000)),
-                required("importe", p.money()),
+                Column("importe", p.money()),
+                Column("ambito_territorial", p.text(200)),
             ),
-            key=("id_iijj", "id_dato"),
+            key=("id_iijj", "tipo", "ambito_territorial"),
         ),
     ),
 )

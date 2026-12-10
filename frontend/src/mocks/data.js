@@ -54,7 +54,6 @@ function iijj(values) {
     fecha_licitacion: null,
     fecha_adjudicacion: null,
     fecha_formalizado: null,
-    fecha_ejecucion: null,
     fecha_modificado: null,
     fecha_finalizacion: null,
     tipologias: [],

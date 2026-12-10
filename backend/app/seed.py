@@ -240,11 +240,10 @@ def actuaciones(session) -> list[Actuacion]:
                 fecha_formalizado=date(2022, 4, 28),
                 tipologias=[
                     TipologiaIijj(
-                        id_dato="P1.A1",
                         titulo="Regeneración del edificio",
-                        tipo="4 Patrimonio urbano, turismo y cultura",
-                        descripcion="4.1 Rehabilitación y protección del patrimonio urbano",
+                        tipo="P1A1. Subtipo 4.1. Patrimonio urbano, turismo y cultura",
                         importe=cents("337974.76"),
+                        ambito_territorial="TI166",
                     )
                 ],
             ),
