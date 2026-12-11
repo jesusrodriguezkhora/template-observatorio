@@ -22,6 +22,12 @@ import { validateIcons } from "./iconItems";
 import MilestoneFragment from "./MilestoneFragment";
 import { isMilestoneEmpty, validateMilestone } from "./milestone";
 import TableFragment from "./TableFragment";
+import ChecklistFragment from "./ChecklistFragment";
+import {
+  checklistValueDefs,
+  isChecklistEmpty,
+  validateChecklist,
+} from "./checklist";
 import { getTableColumns, isTableEmpty, validateTable } from "./tableRows";
 
 const TITLE_SLOTS = ["image", "overline", "title", "subtitle"];
@@ -129,6 +135,13 @@ export const FRAGMENT_TYPES = Object.freeze({
       Array.isArray(fragment.columns) ? getTableColumns(fragment) : [],
     isEmpty: isTableEmpty,
     validate: validateTable,
+  },
+  checklist: {
+    Fragment: ChecklistFragment,
+    requires: ["field", "title", "selected", "catalog"],
+    valueDefs: checklistValueDefs,
+    isEmpty: isChecklistEmpty,
+    validate: validateChecklist,
   },
   chart: {
     Fragment: ChartFragment,

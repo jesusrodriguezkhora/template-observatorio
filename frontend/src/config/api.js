@@ -13,4 +13,5 @@ export const API_RESOURCES = Object.freeze({
   instrumentos: "iijj",
   aue: "aue",
   objetivos_dnsh: "objetivos_dnsh",
+  documentos_dnsh: "documentos_dnsh",
 });

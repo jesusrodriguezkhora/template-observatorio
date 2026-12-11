@@ -28,6 +28,11 @@ export const WIDGET_CONFIG = Object.freeze({
     color: "secondary",
     variant: "outlined",
   },
+    checklist: {
+    color: "success",
+    minCardWidth: 320,
+    borderRadius: 2,
+  },
   table: {
     dense: true,
   },

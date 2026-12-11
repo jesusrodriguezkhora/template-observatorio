@@ -145,13 +145,14 @@ export const widgets = {
     title: "DNSH y Climate Proofing",
     fragments: [
       {
-        type: "table",
+        type: "checklist",
         subtitle: "DNSH",
         field: "dnsh",
-        columns: [
-          { field: "subtipo", label: "Subtipo" },
-          { field: "objetivos", label: "Objetivos evaluados", valueType: "chips", catalog: "objetivos_dnsh" },
-        ],
+        title: "subtipo",
+        selected: "objetivos",
+        catalog: "objetivos_dnsh",
+        groupLabel: "titulo",
+        details: { catalog: "documentos_dnsh", parent: "id_objetivo" },
         hideIfEmpty: true,
       },
       {
