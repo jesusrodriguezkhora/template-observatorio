@@ -1,5 +1,6 @@
 import { FRAGMENT_TYPES } from "../fragments";
 import { missingOptions, validateValueDefs } from "../entities/validationHelpers";
+import { validateWidgetBadge } from "./widgetBadge";
 
 export function validateWidgetCatalog(catalog, where, byKey) {
   if (catalog === undefined) {
@@ -17,6 +18,7 @@ export function validateWidgetCatalog(catalog, where, byKey) {
       errors.push(`${widgetWhere}: no tiene fragmentos`);
       continue;
     }
+    errors.push(...validateWidgetBadge(widget.badge).map((message) => `${widgetWhere}: ${message}`));
 
     widget.fragments.forEach((fragment, index) => {
       errors.push(...validateFragment(fragment, `${widgetWhere}, fragmento ${index + 1}`, byKey));

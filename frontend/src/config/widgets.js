@@ -20,9 +20,13 @@ export const WIDGET_CONFIG = Object.freeze({
     badgeMinWidth: 40,
   },
   icons: {
-    size: 56,
-    gap: 1.5,
+    size: 70,
+    gap: 2.5,
     borderRadius: "0%",
+  },
+  badge: {
+    color: "secondary",
+    variant: "outlined",
   },
   table: {
     dense: true,
