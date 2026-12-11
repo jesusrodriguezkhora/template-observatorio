@@ -13,6 +13,7 @@ import {
 } from "./helpers";
 import PercentCell from "./PercentCell";
 import ProgressCell from "./ProgressCell";
+import TagCell from "./TagCell";
 import BooleanCell from "./BooleanCell";
 import ChipsCell from "./ChipsCell";
 import NumberCell from "./NumberCell";
@@ -57,6 +58,19 @@ export const COLUMN_TYPES = Object.freeze({
     toText: formatNumber,
     align: "right",
     numeric: true,
+  },
+  tag: {
+    Cell: TagCell,
+    validate: (column) => [
+      ...(column.color !== undefined && typeof column.color !== "string"
+        ? ['"color" debe ser un color del tema, por ejemplo "primary"']
+        : []),
+      ...(column.colors !== undefined &&
+      (typeof column.colors !== "object" ||
+        Object.values(column.colors).some((color) => typeof color !== "string"))
+        ? ['"colors" debe ser { valor: color del tema }']
+        : []),
+    ],
   },
   progress: {
     Cell: ProgressCell,

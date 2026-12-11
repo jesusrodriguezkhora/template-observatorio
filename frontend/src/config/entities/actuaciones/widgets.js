@@ -129,7 +129,7 @@ export const widgets = {
         type: "table",
         field: "tipologias",
         columns: [
-          { field: "id_dato", label: "PAI" },
+          { field: "id_dato", label: "PAI", valueType: "tag", color: "chart.series5" },
           { field: "titulo", label: "Actuación" },
           { field: "tipo", label: "Tipo y subtipo de acción" },
           { field: "ambito_territorial", label: "Ámbito de intervención" },
@@ -177,7 +177,12 @@ export const widgets = {
         columns: [
           { field: "codigo", label: "Código" },
           { field: "descripcion", label: "Indicador" },
-          { field: "tipo", label: "Tipo" },
+          {
+            field: "tipo",
+            label: "Tipo",
+            valueType: "tag",
+            colors: { "Realización": "chart.series1", "Resultado": "chart.series5" },
+          },
           { field: "meta", label: "Meta", valueType: "number" },
           { field: "unidad", label: "Unidad" },
           {

@@ -54,16 +54,22 @@ export function formatPercent(value, column = {}) {
 const TRUE_VALUES = new Set([true, 1, "1", "true", "si", "sí"]);
 const FALSE_VALUES = new Set([false, 0, "0", "false", "no"]);
 
-export function formatBoolean(value, column = {}) {
+// true, false o null si el valor no es un Sí/No reconocible.
+export function toBoolean(value) {
   const key = typeof value === "string" ? value.trim().toLowerCase() : value;
-  const labels = { ...LOCALE_CONFIG.booleanLabels, ...column.labels };
   if (TRUE_VALUES.has(key)) {
-    return labels.true;
+    return true;
   }
   if (FALSE_VALUES.has(key)) {
-    return labels.false;
+    return false;
   }
-  return String(value);
+  return null;
+}
+
+export function formatBoolean(value, column = {}) {
+  const labels = { ...LOCALE_CONFIG.booleanLabels, ...column.labels };
+  const boolean = toBoolean(value);
+  return boolean === null ? String(value) : labels[boolean];
 }
 
 export function formatNumber(value, column = {}) {
