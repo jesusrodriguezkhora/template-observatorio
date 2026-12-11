@@ -21,6 +21,8 @@ import IconsFragment from "./IconsFragment";
 import { validateIcons } from "./iconItems";
 import MilestoneFragment from "./MilestoneFragment";
 import { isMilestoneEmpty, validateMilestone } from "./milestone";
+import TableFragment from "./TableFragment";
+import { getTableColumns, isTableEmpty, validateTable } from "./tableRows";
 
 const TITLE_SLOTS = ["image", "overline", "title", "subtitle"];
 
@@ -119,6 +121,14 @@ export const FRAGMENT_TYPES = Object.freeze({
     requires: ["field", "date"],
     isEmpty: isMilestoneEmpty,
     validate: validateMilestone,
+  },
+  table: {
+    Fragment: TableFragment,
+    requires: ["field", "columns"],
+    valueDefs: (fragment) =>
+      Array.isArray(fragment.columns) ? getTableColumns(fragment) : [],
+    isEmpty: isTableEmpty,
+    validate: validateTable,
   },
   chart: {
     Fragment: ChartFragment,

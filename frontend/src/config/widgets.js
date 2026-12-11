@@ -24,6 +24,9 @@ export const WIDGET_CONFIG = Object.freeze({
     gap: 1.5,
     borderRadius: "0%",
   },
+  table: {
+    dense: true,
+  },
   milestone: {
     dateFormat: "long",
     chipColor: "warning",
