@@ -1,5 +1,7 @@
 from datetime import date
 
+from pydantic import model_validator
+
 from app.schemas.types import ApiModel, Euros
 
 
@@ -8,6 +10,8 @@ class TipologiaIijjOut(ApiModel):
     tipo: str
     importe: Euros | None
     ambito_territorial: str | None
+    # Calculado en IijjDetalleOut: importe / adjudicación con IVA × 100.
+    porcentaje: float | None = None
 
 
 class IijjOut(ApiModel):
@@ -37,3 +41,12 @@ class IijjOut(ApiModel):
 
 class IijjDetalleOut(IijjOut):
     tipologias: list[TipologiaIijjOut]
+
+    @model_validator(mode="after")
+    def _porcentaje_tipologias(self) -> "IijjDetalleOut":
+        """Peso de cada tipología en el contrato (sin adjudicación, vacío)."""
+        total = self.importe_adjudicacion_con_iva
+        for tipologia in self.tipologias:
+            if total and tipologia.importe is not None:
+                tipologia.porcentaje = round(tipologia.importe / total * 100, 2)
+        return self
