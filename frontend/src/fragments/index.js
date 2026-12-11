@@ -25,6 +25,8 @@ import TableFragment from "./TableFragment";
 import ChecklistFragment from "./ChecklistFragment";
 import StepsFragment from "./StepsFragment";
 import { isStepsEmpty, validateSteps } from "./steps";
+import AlertsFragment from "./AlertsFragment";
+import { isAlertsEmpty, validateAlerts } from "./alerts";
 import {
   checklistValueDefs,
   isChecklistEmpty,
@@ -137,6 +139,12 @@ export const FRAGMENT_TYPES = Object.freeze({
       Array.isArray(fragment.columns) ? getTableColumns(fragment) : [],
     isEmpty: isTableEmpty,
     validate: validateTable,
+  },
+  alerts: {
+    Fragment: AlertsFragment,
+    requires: ["field"],
+    isEmpty: isAlertsEmpty,
+    validate: validateAlerts,
   },
   steps: {
     Fragment: StepsFragment,

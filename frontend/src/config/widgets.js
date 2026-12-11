@@ -28,6 +28,13 @@ export const WIDGET_CONFIG = Object.freeze({
     color: "secondary",
     variant: "outlined",
   },
+  // Nivel de cada alerta → severidad de MUI (warning, error…). El orden
+  // de las claves es el orden en que salen: la primera, arriba.
+  alerts: {
+    levels: { critico: "error", aviso: "warning" },
+    defaultSeverity: "info",
+    borderRadius: 2,
+  },
   steps: {
     color: "success",
     markerSize: 28,
