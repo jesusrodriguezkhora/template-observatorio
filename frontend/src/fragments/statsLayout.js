@@ -53,6 +53,11 @@ export function getItemSx(fragment, item) {
   };
 }
 
+// Las tarjetas con hideIfEmpty y sin dato no salen (ni ocupan columna).
+export function getVisibleStats(fragment, record) {
+  return fragment.items.filter((item) => !(item.hideIfEmpty && isStatEmpty(item, record)));
+}
+
 export function isStatEmpty(item, record) {
   return item.field ? isEmptyValue(getFieldValue(record, item.field)) : isEmptyValue(item.text);
 }
@@ -88,6 +93,12 @@ export function validateStats(fragment) {
 
   if (!STATS_LAYOUTS.includes(layout)) {
     errors.push(`"layout" debe ser uno de: ${STATS_LAYOUTS.join(", ")}`);
+  }
+  if (
+    fragment.valueScale !== undefined &&
+    !(typeof fragment.valueScale === "number" && fragment.valueScale > 0)
+  ) {
+    errors.push('"valueScale" debe ser un número mayor que 0');
   }
   if (fragment.columns !== undefined) {
     if (layout !== "grid") {

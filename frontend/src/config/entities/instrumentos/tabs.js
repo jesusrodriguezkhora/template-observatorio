@@ -5,7 +5,13 @@ export const tabs = [
     type: "grid",
     grids: [
       {
-        columns: [{ widgets: ["identificacion"] }, { widgets: ["fechas"] }],
+        columns: [{ widgets: ["cabecera"] }],
+      },
+      {
+        columns: [
+          { size: 1, widgets: ["adjudicatario", "estado"] },
+          { size: 2, widgets: ["general", "presupuesto", "tipologias"] },
+        ],
       },
     ],
   },
