@@ -4,6 +4,7 @@ import { estadosActuacion } from "./estadosActuacion";
 import { estadosIijj } from "./estadosIijj";
 import { tiposIijj } from "./tiposIijj";
 import { aue } from "./aue";
+import { objetivosDnsh } from "./objetivosDnsh";
 
 export const CATALOG_DEFINITIONS = [
   temas,
@@ -12,4 +13,5 @@ export const CATALOG_DEFINITIONS = [
   estadosIijj,
   tiposIijj,
   aue,
+  objetivosDnsh,
 ];

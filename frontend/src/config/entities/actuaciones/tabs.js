@@ -1,14 +1,26 @@
 export const tabs = [
-    {
+  {
     key: "detalle",
     label: "Detalle",
     type: "grid",
     grids: [
       {
         columns: [
-          { size: 2, widgets: ["general"] },
-          { size: 1, widgets: ["fechas"] },
+          { size: 1, widgets: ["cabecera"] },
+          { size: 1, widgets: ["general"] },
         ],
+      },
+      {
+        columns: [
+          { size: 1, widgets: ["responsables", "clasificacion"] },
+          { size: 2, widgets: ["presupuesto", "tipologias"] },
+        ],
+      },
+      {
+        columns: [{ widgets: ["dnsh"] }],
+      },
+      {
+        columns: [{ widgets: ["indicadores"] }],
       },
     ],
   },
