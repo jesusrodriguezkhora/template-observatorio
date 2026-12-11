@@ -23,6 +23,8 @@ import MilestoneFragment from "./MilestoneFragment";
 import { isMilestoneEmpty, validateMilestone } from "./milestone";
 import TableFragment from "./TableFragment";
 import ChecklistFragment from "./ChecklistFragment";
+import StepsFragment from "./StepsFragment";
+import { isStepsEmpty, validateSteps } from "./steps";
 import {
   checklistValueDefs,
   isChecklistEmpty,
@@ -135,6 +137,12 @@ export const FRAGMENT_TYPES = Object.freeze({
       Array.isArray(fragment.columns) ? getTableColumns(fragment) : [],
     isEmpty: isTableEmpty,
     validate: validateTable,
+  },
+  steps: {
+    Fragment: StepsFragment,
+    requires: ["steps"],
+    isEmpty: isStepsEmpty,
+    validate: validateSteps,
   },
   checklist: {
     Fragment: ChecklistFragment,

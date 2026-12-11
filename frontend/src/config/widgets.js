@@ -28,7 +28,13 @@ export const WIDGET_CONFIG = Object.freeze({
     color: "secondary",
     variant: "outlined",
   },
-    checklist: {
+  steps: {
+    color: "success",
+    markerSize: 28,
+    gap: 16,
+    pendingLabel: "Pendiente",
+  },
+  checklist: {
     color: "success",
     minCardWidth: 320,
     borderRadius: 2,
