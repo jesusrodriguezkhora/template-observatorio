@@ -28,6 +28,11 @@ export const widgets = {
       { type: "info", subtitle: "Descripción", field: "descripcion", hideIfEmpty: true },
     ],
   },
+  alertas: {
+    title: "Alertas",
+    badge: { field: "alertas", text: "{n} alertas", textOne: "1 alerta" },
+    fragments: [{ type: "alerts", field: "alertas", hideIfEmpty: true }],
+  },
   responsables: {
     title: "Responsables",
     fragments: [
@@ -78,7 +83,7 @@ export const widgets = {
         subtitle: "Ejecución y aportación",
         rows: [
           { label: "Ejecutado", field: "ejecutado", valueType: "currency", color: "success.main" },
-          { label: "Adjudicado PAI", field: "importe_adjudicacion_pai", valueType: "currency", hideIfEmpty: true },
+          { label: "Importe adjudicado", field: "importe_adjudicacion_pai", valueType: "currency", hideIfEmpty: true },
           { label: "Aportación municipal", field: "aportacion_municipal", valueType: "currency", hideIfEmpty: true },
         ],
       },

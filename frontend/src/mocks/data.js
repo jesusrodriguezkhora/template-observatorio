@@ -34,6 +34,7 @@ function actuacion({ presupuesto_concedido, ...values }) {
     dnsh: [],
     otras_fuentes_detalle: [],
     agrupaciones_pai: [],
+    alertas: [],
     ...values,
     // Como en el backend: suma de otras_fuentes_detalle.
     importe_otras_fuentes: (values.otras_fuentes_detalle ?? []).reduce(
@@ -280,6 +281,10 @@ export const MOCK_DB = Object.freeze({
       agrupaciones_pai: [{ id_actuacion_pai: "P1.A1" }],
       dnsh: [{ subtipo: "2.3 – Movilidad urbana sostenible", objetivos: ["1", "5"] }],
       climate_proofing: { vida_util: true, evaluacion: true, firmado: null, documento: "Informe CP-01" },
+      alertas: [
+        { tipo: "importe", nivel: "aviso", titulo: "Distribución de la financiación", detalle: "El coste total (9.500.000,00 €) y el importe adjudicado (8.200.000,00 €) no coinciden: diferencia de 1.300.000,00 €." },
+        { tipo: "temporal", nivel: "critico", titulo: "Plazo de la actuación", detalle: "Vencida hace 4 días · fin 07/12/2026" },
+      ],
       indicadores: [
         { codigo: "RCO77", descripcion: "Infraestructuras culturales y turísticas apoyadas", tipo: "Realización", meta: 1, unidad: "unidad", real: null },
         { codigo: "RCO36", descripcion: "Infraestructura verde apoyada", tipo: "Realización", meta: 1.8, unidad: "ha", real: 0.4 },

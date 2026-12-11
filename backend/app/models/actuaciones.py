@@ -161,7 +161,7 @@ class Actuacion(ControlColumns, Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
-    # Para la ficha: hay que cargar otras_fuentes_detalle y proyecto.hitos.
+    # Para la ficha: hay que cargar otras_fuentes_detalle
     @property
     def alertas(self) -> list[Alerta]:
         return calcular_alertas(self, date.today(), get_settings())

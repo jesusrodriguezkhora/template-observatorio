@@ -12,9 +12,12 @@ export const tabs = [
       },
       {
         columns: [
-          { size: 1, widgets: ["responsables", "clasificacion"] },
-          { size: 2, widgets: ["presupuesto", "tipologias"] },
+          { size: 1, widgets: ["alertas", "responsables", "clasificacion"] },
+          { size: 2, widgets: ["presupuesto"] },
         ],
+      },
+      {
+        columns: [{ widgets: ["tipologias"] }],
       },
       {
         columns: [{ widgets: ["dnsh"] }],

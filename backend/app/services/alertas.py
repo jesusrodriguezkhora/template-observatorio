@@ -53,15 +53,16 @@ def _distribucion(actuacion) -> Alerta | None:
         if resto <= otras:
             return None
         detalle = (
-            f"El coste total menos lo adjudicado al PAI ({_euros(resto)}) "
-            f"supera las otras fuentes ({_euros(otras)})."
+            f"La diferencia entre el coste total y el importe adjudicado "
+            f"({_euros(resto)}) supera las otras fuentes de financiación "
+            f"({_euros(otras)})."
         )
     else:
         if resto == 0:
             return None
         detalle = (
-            f"El coste total ({_euros(coste)}) no coincide con lo adjudicado "
-            f"al PAI ({_euros(adjudicado)}): diferencia de {_euros(resto)}."
+            f"El coste total ({_euros(coste)}) y el importe adjudicado "
+            f"({_euros(adjudicado)}) no coinciden: diferencia de {_euros(resto)}."
         )
     return Alerta("importe", AVISO, "Distribución de la financiación", detalle)
 
@@ -104,11 +105,10 @@ def _proximo_hito(actuacion, hoy: date, settings: Settings) -> Alerta | None:
 
 
 def calcular_alertas(actuacion, hoy: date, settings: Settings) -> list[Alerta]:
-    """Necesita cargados: otras_fuentes_detalle y proyecto.hitos."""
+    """Necesita cargado otras_fuentes_detalle."""
     candidatas = [
         _distribucion(actuacion),
         _ejecucion(actuacion, settings.alertas_umbral_ejecutado),
         _fin_plazo(actuacion, hoy, settings),
-        _proximo_hito(actuacion, hoy, settings),
     ]
     return [alerta for alerta in candidatas if alerta is not None]
