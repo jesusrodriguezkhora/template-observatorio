@@ -14,6 +14,7 @@ import TimelineFragment from "./TimelineFragment";
 import TitleMapFragment from "./TitleMapFragment";
 import { validatePoints } from "../map/validateMap";
 import StatsFragment from "./StatsFragment";
+import { badgeValueDefs, validateBadges } from "./titleBadges";
 import { isStatEmpty, statsValueDefs, validateStats } from "./statsLayout";
 import { CHART_TYPES } from "../charts";
 import IconsFragment from "./IconsFragment";
@@ -53,20 +54,27 @@ export const FRAGMENT_TYPES = Object.freeze({
   title: {
     Fragment: TitleFragment,
     requires: ["title"],
-    valueDefs: (fragment) =>
-      TITLE_SLOTS.flatMap((name) => slotValueDefs(fragment[name])),
+    valueDefs: (fragment) => [
+      ...TITLE_SLOTS.flatMap((name) => slotValueDefs(fragment[name])),
+      ...badgeValueDefs(fragment.badges),
+    ],
     isEmpty: (fragment, record) =>
       TITLE_SLOTS.every((name) => resolveSlot(fragment[name], record) === null),
-    validate: (fragment) =>
-      TITLE_SLOTS.flatMap((name) => validateSlot(fragment[name], name)),
+    validate: (fragment) => [
+      ...TITLE_SLOTS.flatMap((name) => validateSlot(fragment[name], name)),
+      ...validateBadges(fragment.badges),
+    ],
   },
   titlemap: {
     Fragment: TitleMapFragment,
     requires: ["title", "points"],
-    valueDefs: (fragment) =>
-      TITLEMAP_SLOTS.flatMap((name) => slotValueDefs(fragment[name])),
+    valueDefs: (fragment) => [
+      ...TITLEMAP_SLOTS.flatMap((name) => slotValueDefs(fragment[name])),
+      ...badgeValueDefs(fragment.badges),
+    ],
     validate: (fragment) => [
       ...TITLEMAP_SLOTS.flatMap((name) => validateSlot(fragment[name], name)),
+      ...validateBadges(fragment.badges),
       ...validatePoints(fragment.points),
     ],
   },

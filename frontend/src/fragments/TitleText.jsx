@@ -2,6 +2,7 @@ import { Box, Typography } from "@mui/material";
 import { WIDGET_CONFIG } from "../config/widgets";
 import ColumnValue from "../columns/ColumnValue";
 import { resolveSlot } from "./slots";
+import TitleBadges from "./TitleBadges";
 
 const TITLE_CONFIG = WIDGET_CONFIG.title;
 
@@ -49,6 +50,12 @@ function TitleText({ fragment, entity, record, lookups }) {
           />
         </Typography>
       )}
+      <TitleBadges
+        badges={fragment.badges}
+        entity={entity}
+        record={record}
+        lookups={lookups}
+      />
       {subtitle && (
         <Typography
           variant="body2"

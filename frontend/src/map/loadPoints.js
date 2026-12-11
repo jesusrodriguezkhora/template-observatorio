@@ -13,6 +13,10 @@ export function getPointsKey(points) {
 }
 
 export async function loadMapPoints(points, entity, record) {
+  // Sin "entity": los puntos son las ubicaciones del propio registro.
+  if (!points.entity) {
+    return getMapPoints({ ...points, entity: entity.key }, [record], entity.displayField);
+  }
   const rows = await loadRelatedRows(entity.key, record.id, points.entity);
   const { displayField } = getEntity(points.entity);
   return getMapPoints(points, rows, displayField);

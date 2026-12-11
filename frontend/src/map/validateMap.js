@@ -10,8 +10,8 @@ export function validatePoints(points) {
     return ['"points" debe ser { entity, lon, lat }'];
   }
   const errors = [];
-  if (!isFieldName(points.entity)) {
-    errors.push('"points" necesita "entity"');
+  if (points.entity !== undefined && !isFieldName(points.entity)) {
+    errors.push('"points.entity" debe ser el nombre de una entidad');
   }
   if (!isFieldName(points.lon) || !isFieldName(points.lat)) {
     errors.push('"points" necesita los campos "lon" y "lat"');
