@@ -159,6 +159,11 @@ class Actuacion(ControlColumns, Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    # Suma de otras_fuentes_detalle. Para la ficha: hay que cargar la relación.
+    @property
+    def importe_otras_fuentes(self) -> int:
+        return sum(fuente.financiacion for fuente in self.otras_fuentes_detalle)
+    
     iijj: Mapped[list["Iijj"]] = relationship(
         back_populates="actuacion",
         order_by="Iijj.id",

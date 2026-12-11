@@ -84,4 +84,5 @@ class ActuacionDetalleOut(ActuacionOut):
     climate_proofing: ClimateProofingOut | None
     dnsh: list[DnshOut]
     otras_fuentes_detalle: list[OtraFuenteOut]
+    importe_otras_fuentes: Euros
     agrupaciones_pai: list[AgrupacionPaiOut]

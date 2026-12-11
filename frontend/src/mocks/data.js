@@ -35,6 +35,11 @@ function actuacion({ presupuesto_concedido, ...values }) {
     otras_fuentes_detalle: [],
     agrupaciones_pai: [],
     ...values,
+    // Como en el backend: suma de otras_fuentes_detalle.
+    importe_otras_fuentes: (values.otras_fuentes_detalle ?? []).reduce(
+      (total, fuente) => total + fuente.financiacion,
+      0,
+    ),
   };
 }
 
