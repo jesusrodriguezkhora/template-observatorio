@@ -27,7 +27,6 @@ export const widgets = {
           { label: "En licitación", field: "fecha_licitacion" },
           { label: "Adjudicado", field: "fecha_adjudicacion" },
           { label: "Formalizado", field: "fecha_formalizado" },
-          { label: "En ejecución", field: "fecha_inicio", end: "fecha_fin" },
           { label: "Modificado", field: "fecha_modificado", optional: true },
           { label: "Finalizado", field: "fecha_finalizacion" },
         ],

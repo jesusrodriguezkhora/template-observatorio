@@ -1,6 +1,6 @@
 export const aue = {
   key: "aue",
   displayField: "descripcion",
-  // Imagen de cada objetivo por su id: frontend/public/aue/OE1.svg, OE2.svg…
-  image: "/aue/{id}.png",
+  // Imagen de cada objetivo por su id (1…10): frontend/public/aue/OE1.png…
+  image: "/aue/OE{id}.png",
 };

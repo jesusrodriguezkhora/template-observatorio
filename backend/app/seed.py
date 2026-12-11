@@ -55,12 +55,11 @@ SUBTEMAS = [
 
 AUE = [
     Aue(
-        id="OE1", descripcion="Ordenar el territorio y hacer un uso racional del suelo"
+        id="1", descripcion="Ordenar el territorio y hacer un uso racional del suelo"
     ),
-    Aue(id="OE3", descripcion="Prevenir y reducir los efectos del cambio climático"),
-    Aue(id="OE5", descripcion="Favorecer la proximidad y la movilidad sostenible"),
+    Aue(id="3", descripcion="Prevenir y reducir los efectos del cambio climático"),
+    Aue(id="5", descripcion="Favorecer la proximidad y la movilidad sostenible"),
 ]
-
 
 ESTADOS_ACTUACION = [
     EstadoActuacion(id="1", titulo="Planificada", color="#9E9E9E"),
@@ -155,7 +154,7 @@ def actuaciones(session) -> list[Actuacion]:
     tema, subtema, aue = (
         session.get(Tema, "1"),
         session.get(Subtema, "1"),
-        session.get(Aue, "OE3"),
+        session.get(Aue, "3"),
     )
     completa = Actuacion(
         id="P1.O1",
