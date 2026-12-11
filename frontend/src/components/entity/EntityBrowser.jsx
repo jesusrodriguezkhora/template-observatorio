@@ -1,12 +1,14 @@
-import { InputAdornment, TextField, Typography } from "@mui/material";
+import { Box, InputAdornment, TextField, Typography } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import { useSearchParams } from "react-router";
 import { useAuth } from "../../auth/AuthContext";
 import { getColumnText } from "../../columns";
+import { getBrowserStats } from "../../entities/browserStats";
 import { getEntity } from "../../entities/registry";
 import { loadBrowserData } from "../../entities/queries";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import { filterBySearch } from "../../utils/search";
+import StatsFragment from "../../fragments/StatsFragment";
 import PageHeader from "../PageHeader";
 import AsyncState from "../AsyncState";
 import EntityTable from "./EntityTable";
@@ -27,6 +29,9 @@ function EntityBrowser({ entityKey }) {
   const { data, loading, error } = useAsyncData(`browser/${entityKey}`, () =>
     loadBrowserData(entityKey),
   );
+  // Tarjetas de datos clave: sobre todas las filas, no sobre la búsqueda.
+  const stats =
+    entity.browser?.stats && data ? getBrowserStats(entity.browser.stats, data.rows) : null;
 
   function handleSearchChange(event) {
     const value = event.target.value;
@@ -36,6 +41,17 @@ function EntityBrowser({ entityKey }) {
   return (
     <>
       <PageHeader title={entity.labels.plural} />
+
+      {stats && (
+        <Box sx={{ mb: 3 }}>
+          <StatsFragment
+            fragment={{ type: "stats", items: stats.items }}
+            entity={entity}
+            record={stats.record}
+            lookups={data.lookups}
+          />
+        </Box>
+      )}
 
       {hasSearch && (
         <TextField

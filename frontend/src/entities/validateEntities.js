@@ -2,6 +2,7 @@ import { TAB_TYPES } from "../tabs";
 import { validateGrids, validateWidgetCatalog } from "../widgets/validateWidgets";
 import { missingOptions, validateValueDefs } from "./validationHelpers";
 import { validateCatalogs } from "./validateCatalogs";
+import { validateBrowserStats } from "./browserStats";
 
 export function validateEntities(definitions, catalogs = []) {
   const errors = [];
@@ -32,6 +33,7 @@ export function validateEntities(definitions, catalogs = []) {
       errors.push(...validateValueDefs(entity.columns, `${where}, columna`, sourceKeys, true));
     }
 
+    errors.push(...validateBrowserStats(entity.browser?.stats, where));
     errors.push(...validateWidgetCatalog(entity.widgets, where, sourceKeys));
     errors.push(...validateTabs(entity, where, byKey, sourceKeys));
   }
