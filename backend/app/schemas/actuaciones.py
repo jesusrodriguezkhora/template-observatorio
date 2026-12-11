@@ -28,6 +28,13 @@ class TipologiaActuacionOut(ApiModel):
     ambito_territorial: str | None
 
 
+class AlertaOut(ApiModel):
+    tipo: str
+    nivel: str
+    titulo: str
+    detalle: str
+
+
 class ClimateProofingOut(ApiModel):
     vida_util: bool
     evaluacion: bool
@@ -85,4 +92,5 @@ class ActuacionDetalleOut(ActuacionOut):
     dnsh: list[DnshOut]
     otras_fuentes_detalle: list[OtraFuenteOut]
     importe_otras_fuentes: Euros
+    alertas: list[AlertaOut]
     agrupaciones_pai: list[AgrupacionPaiOut]

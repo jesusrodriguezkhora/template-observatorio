@@ -31,7 +31,12 @@ class Settings(BaseSettings):
     noreply_api_url: str | None = None
     mail_timeout_seconds: float = 10
 
-    @field_validator("cors_origins", "roles", mode="before")
+    # Alertas de la actuación (app/services/alertas.py).
+    alertas_umbral_ejecutado: float = 0.9
+    alertas_dias_aviso: int = 30
+    alertas_estados_cierre: Annotated[list[str], NoDecode] = ["4"]
+
+    @field_validator("cors_origins", "roles", "alertas_estados_cierre", mode="before")
     @classmethod
     def split_csv(cls, value):
         if isinstance(value, str):

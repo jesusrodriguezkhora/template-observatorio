@@ -10,6 +10,7 @@ from sqlalchemy import (
     Table,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.config import get_settings
 
 from app.models.base import (
     Base,
@@ -22,6 +23,7 @@ from app.models.base import (
 )
 from app.models.catalogos import Aue, ObjetivoDnsh, Subtema, Tema
 from app.models.proyectos import Proyecto
+from app.services.alertas import Alerta, calcular_alertas
 
 if TYPE_CHECKING:
     from app.models.iijj import Iijj
@@ -159,6 +161,10 @@ class Actuacion(ControlColumns, Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    # Para la ficha: hay que cargar otras_fuentes_detalle y proyecto.hitos.
+    @property
+    def alertas(self) -> list[Alerta]:
+        return calcular_alertas(self, date.today(), get_settings())
     # Suma de otras_fuentes_detalle. Para la ficha: hay que cargar la relación.
     @property
     def importe_otras_fuentes(self) -> int:

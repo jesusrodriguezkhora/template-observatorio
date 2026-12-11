@@ -119,6 +119,7 @@ RESOURCES: dict[str, Resource] = {
             selectinload(Actuacion.dnsh).selectinload(DnshActuacion.objetivos),
             selectinload(Actuacion.otras_fuentes_detalle),
             selectinload(Actuacion.agrupaciones_pai),
+            selectinload(Actuacion.proyecto).selectinload(Proyecto.hitos),
         ),
     ),
     "iijj": Resource(
