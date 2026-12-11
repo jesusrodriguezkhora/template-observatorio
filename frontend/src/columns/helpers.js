@@ -9,6 +9,15 @@ export function isEmptyValue(value) {
   );
 }
 
+// Valor de un campo. Admite rutas con punto para objetos anidados
+// ("climate_proofing.firmado"): si falta algún tramo, devuelve undefined.
+export function getFieldValue(record, field) {
+  if (!field.includes(".")) {
+    return record?.[field];
+  }
+  return field.split(".").reduce((value, key) => value?.[key], record);
+}
+
 function parseJsonArray(text) {
   try {
     const parsed = JSON.parse(text);

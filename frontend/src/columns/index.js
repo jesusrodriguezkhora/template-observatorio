@@ -5,6 +5,7 @@ import RefCell from "./RefCell";
 import DateCell from "./DateCell";
 import CurrencyCell from "./CurrencyCell";
 import {
+  getFieldValue,
   getRefLabel,
   getRefSourceKey,
   toIdList,
@@ -90,7 +91,7 @@ export const COLUMN_TYPES = Object.freeze({
 });
 
 export function getColumnText(column, row, lookups) {
-  const value = row[column.field];
+  const value = getFieldValue(row, column.field);
   const { toText } = getColumnType(column.type);
   return toText ? toText(value, column, lookups) : value;
 }

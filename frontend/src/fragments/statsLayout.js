@@ -1,4 +1,4 @@
-import { isEmptyValue } from "../columns/helpers";
+import { getFieldValue, isEmptyValue } from "../columns/helpers";
 import { WIDGET_CONFIG } from "../config/widgets";
 import { COMPACT } from "../widgets/compactQuery";
 import { toValueDef } from "./helpers";
@@ -54,7 +54,7 @@ export function getItemSx(fragment, item) {
 }
 
 export function isStatEmpty(item, record) {
-  return item.field ? isEmptyValue(record[item.field]) : isEmptyValue(item.text);
+  return item.field ? isEmptyValue(getFieldValue(record, item.field)) : isEmptyValue(item.text);
 }
 
 export function statsValueDefs(items) {

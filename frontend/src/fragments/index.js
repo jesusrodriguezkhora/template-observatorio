@@ -1,5 +1,5 @@
 import InfoFragment from "./InfoFragment";
-import { getRefSourceKey, isEmptyValue } from "../columns/helpers";
+import { getFieldValue, getRefSourceKey, isEmptyValue } from "../columns/helpers";
 import { toValueDef } from "./helpers";
 import { isTimelineEmpty } from "../timeline/loadRows";
 import { validateTimeline } from "../timeline/validateTimeline";
@@ -48,7 +48,7 @@ export const FRAGMENT_TYPES = Object.freeze({
     requiresOneOf: ["field", "text"],
     valueDefs: (fragment) => (fragment.field ? [toValueDef(fragment)] : []),
     isEmpty: (fragment, record) =>
-      fragment.field ? isEmptyValue(record[fragment.field]) : isEmptyValue(fragment.text),
+      fragment.field ? isEmptyValue(getFieldValue(record, fragment.field)) : isEmptyValue(fragment.text),
   },
   title: {
     Fragment: TitleFragment,

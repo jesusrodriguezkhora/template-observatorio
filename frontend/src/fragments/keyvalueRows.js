@@ -1,7 +1,7 @@
-import { isEmptyValue } from "../columns/helpers";
+import { getFieldValue, isEmptyValue } from "../columns/helpers";
 
 export function isRowEmpty(row, record) {
-  return row.field ? isEmptyValue(record[row.field]) : isEmptyValue(row.text);
+  return row.field ? isEmptyValue(getFieldValue(record, row.field)) : isEmptyValue(row.text);
 }
 
 export function getVisibleRows(fragment, record, canAccess) {

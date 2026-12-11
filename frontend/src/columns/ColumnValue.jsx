@@ -1,8 +1,8 @@
 import { getColumnType } from "./index";
-import { isEmptyValue } from "./helpers";
+import { getFieldValue, isEmptyValue } from "./helpers";
 
 function ColumnValue({ def, row, entity, lookups }) {
-  const value = row[def.field];
+  const value = getFieldValue(row, def.field);
 
   if (isEmptyValue(value)) {
     return "—";
