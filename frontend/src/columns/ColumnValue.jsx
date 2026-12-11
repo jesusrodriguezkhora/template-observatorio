@@ -5,7 +5,7 @@ function ColumnValue({ def, row, entity, lookups }) {
   const value = getFieldValue(row, def.field);
 
   if (isEmptyValue(value)) {
-    return "—";
+    return def.emptyText ?? "—";
   }
 
   const { Cell } = getColumnType(def.type);

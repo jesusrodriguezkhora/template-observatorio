@@ -73,7 +73,7 @@ function TableFragment({ fragment, entity, record, lookups }) {
                     >
                       {Object.hasOwn(totals, column.field) ? (
                         <ColumnValue
-                          def={column}
+                          def={{ ...column, bar: false }}
                           row={totals}
                           entity={entity}
                           lookups={lookups}

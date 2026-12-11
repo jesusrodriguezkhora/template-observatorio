@@ -282,6 +282,8 @@ export const MOCK_DB = Object.freeze({
       climate_proofing: { vida_util: true, evaluacion: true, firmado: null, documento: "Informe CP-01" },
       indicadores: [
         { codigo: "RCO77", descripcion: "Infraestructuras culturales y turísticas apoyadas", tipo: "Realización", meta: 1, unidad: "unidad", real: null },
+        { codigo: "RCO36", descripcion: "Infraestructura verde apoyada", tipo: "Realización", meta: 1.8, unidad: "ha", real: 0.4 },
+        { codigo: "RCR95", descripcion: "Población con acceso a infraestructuras verdes nuevas o mejoradas", tipo: "Resultado", meta: 5000, unidad: "personas", real: 5200 },
       ],
     }),
     actuacion({

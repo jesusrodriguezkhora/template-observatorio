@@ -12,6 +12,7 @@ import {
   validateRefTarget,
 } from "./helpers";
 import PercentCell from "./PercentCell";
+import ProgressCell from "./ProgressCell";
 import BooleanCell from "./BooleanCell";
 import ChipsCell from "./ChipsCell";
 import NumberCell from "./NumberCell";
@@ -57,6 +58,15 @@ export const COLUMN_TYPES = Object.freeze({
     align: "right",
     numeric: true,
   },
+  progress: {
+    Cell: ProgressCell,
+    requires: ["target"],
+    toText: formatNumber,
+    validate: (column) =>
+      ["target", "unit", "emptyText"]
+        .filter((option) => column[option] !== undefined && typeof column[option] !== "string")
+        .map((option) => `"${option}" debe ser un texto`),
+  },
   currency: {
     Cell: CurrencyCell,
     toText: formatCurrency,
@@ -68,11 +78,18 @@ export const COLUMN_TYPES = Object.freeze({
     toText: formatPercent,
     align: "right",
     numeric: true,
-    validate: (column) =>
-      column.decimals !== undefined &&
+    validate: (column) => [
+      ...(column.decimals !== undefined &&
       !(Number.isInteger(column.decimals) && column.decimals >= 0 && column.decimals <= 20)
         ? ['"decimals" debe ser un número entero entre 0 y 20']
-        : [],
+        : []),
+      ...(column.bar !== undefined && typeof column.bar !== "boolean"
+        ? ['"bar" debe ser true o false']
+        : []),
+      ...(column.barColor !== undefined && typeof column.barColor !== "string"
+        ? ['"barColor" debe ser un color del tema, por ejemplo "primary"']
+        : []),
+    ],
   },
   boolean: {
     Cell: BooleanCell,
