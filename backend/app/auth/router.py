@@ -18,6 +18,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 SessionDep = Annotated[Session, Depends(get_session)]
 INVALID_CREDENTIALS = "Correo o contraseña incorrectos"
+INACTIVE_ACCOUNT = "Tu cuenta está desactivada. Contacta con administración."
 
 
 def _set_session_cookie(response: Response, token: str) -> None:
@@ -37,9 +38,12 @@ def _set_session_cookie(response: Response, token: str) -> None:
 def login(data: LoginIn, response: Response, db: SessionDep):
     email = data.email.strip().lower()
     user = db.scalar(select(Usuario).where(func.lower(Usuario.email) == email))
-    password_hash = user.password_hash if user and user.activo else None
+    password_hash = user.password_hash if user else None
     if not verify_password(data.password, password_hash):
         raise HTTPException(status_code=401, detail=INVALID_CREDENTIALS)
+    # Solo se dice que está desactivada a quien ya ha dado la contraseña buena.
+    if not user.activo:
+        raise HTTPException(status_code=403, detail=INACTIVE_ACCOUNT)
 
     _set_session_cookie(response, create_session(db, user))
     return {"user": user}

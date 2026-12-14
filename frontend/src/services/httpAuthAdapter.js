@@ -13,7 +13,14 @@ export async function login(email, password) {
     });
     return user;
   } catch (error) {
-    throw isUnauthorized(error) ? new AuthError() : error;
+    if (isUnauthorized(error)) {
+      throw new AuthError();
+    }
+    // 403: correo y contraseña correctos, pero la cuenta está desactivada.
+    if (error instanceof ApiError && error.status === 403) {
+      throw new AuthError(error.message);
+    }
+    throw error;
   }
 }
 
