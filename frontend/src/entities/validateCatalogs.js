@@ -32,6 +32,19 @@ export function validateCatalogs(catalogs, entitiesByKey) {
         errors.push(`${where}: "colors" debe ser { background: "campo", text: "campo" }`);
       }
     }
+    if (catalog.colorsFrom !== undefined) {
+      const { catalog: parentKey, field } = catalog.colorsFrom ?? {};
+      const parent = catalogs.find((other) => other.key === parentKey);
+      if (typeof field !== "string") {
+        errors.push(`${where}: "colorsFrom" necesita "field" (el campo con el id del otro catálogo)`);
+      }
+      if (!parent?.colors) {
+        errors.push(`${where}: "colorsFrom.catalog" debe ser un catálogo con "colors"`);
+      }
+      if (catalog.colors !== undefined) {
+        errors.push(`${where}: usa "colors" o "colorsFrom", no los dos`);
+      }
+    }
   }
 
   return errors;

@@ -36,11 +36,39 @@ export async function loadCatalog(key) {
   return { ...source, rows: await listLookupSource(source) };
 }
 
+// Un catálogo con colorsFrom toma los colores de la fila de otro catálogo
+// (por ejemplo, cada subtema el de su tema a través de id_tema).
+function inheritColors(lookup, parent) {
+  const { field } = lookup.colorsFrom;
+  const { colors } = parent;
+  const rows = Object.fromEntries(
+    Object.entries(lookup.rows).map(([id, row]) => {
+      const parentRow = parent.rows[String(row[field])];
+      return [
+        id,
+        parentRow
+          ? {
+              ...row,
+              [colors.background]: parentRow[colors.background],
+              [colors.text]: parentRow[colors.text],
+            }
+          : row,
+      ];
+    }),
+  );
+  return { ...lookup, colors, rows };
+}
+
 export async function loadLookups(defs) {
-  const sources = getLookupKeys(defs).map(getLookupSource);
+  const keys = getLookupKeys(defs);
+  // Se cargan también los catálogos de los que otros toman los colores.
+  const parentKeys = keys
+    .map((key) => getLookupSource(key).colorsFrom?.catalog)
+    .filter(Boolean);
+  const sources = [...new Set([...keys, ...parentKeys])].map(getLookupSource);
   const results = await Promise.all(sources.map(listLookupSource));
 
-  return Object.fromEntries(
+  const lookups = Object.fromEntries(
     sources.map((source, index) => [
       source.key,
       {
@@ -49,6 +77,12 @@ export async function loadLookups(defs) {
       },
     ]),
   );
+  for (const lookup of Object.values(lookups)) {
+    if (lookup.colorsFrom) {
+      lookups[lookup.key] = inheritColors(lookup, lookups[lookup.colorsFrom.catalog]);
+    }
+  }
+  return lookups;
 }
 
 export async function loadBrowserData(entityKey) {
