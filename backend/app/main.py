@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.api.exportacion import router as exportacion_router
 from app.api.importaciones import router as importaciones_router
 from app.api.router import build_router
+from app.api.usuarios import router as usuarios_router
 from app.auth.router import router as auth_router
 from app.config import get_settings
 from app.db import get_session
@@ -34,4 +35,5 @@ def health(session: Annotated[Session, Depends(get_session)]):
 app.include_router(build_router(), prefix="/api")
 app.include_router(auth_router, prefix="/api")
 app.include_router(importaciones_router, prefix="/api")
+app.include_router(usuarios_router, prefix="/api")
 app.include_router(exportacion_router, prefix="/api")
