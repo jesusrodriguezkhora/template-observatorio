@@ -1,4 +1,4 @@
-import { Box, List, ListItem, ListItemButton, Typography } from "@mui/material";
+import { Box, Divider, List, ListItem, ListItemButton, Typography } from "@mui/material";
 import { NavLink } from "react-router";
 import { NAV_ITEMS } from "../config/navigation";
 import { useAuth } from "../auth/AuthContext";
@@ -19,9 +19,24 @@ const navItemSx = (theme) => ({
   },
 });
 
+function NavItem({ item }) {
+  return (
+    <ListItem disablePadding>
+      <ListItemButton component={NavLink} to={item.path} sx={navItemSx}>
+        <Typography variant="body2" component="span" sx={{ fontWeight: "inherit" }}>
+          {item.label}
+        </Typography>
+      </ListItemButton>
+    </ListItem>
+  );
+}
+
 function Sidebar() {
   const { canAccess } = useAuth();
   const visibleItems = NAV_ITEMS.filter((item) => item.enabled && canAccess(item.roles));
+  // Las páginas con "roles" (restringidas) van debajo de una línea.
+  const openItems = visibleItems.filter((item) => !item.roles?.length);
+  const restrictedItems = visibleItems.filter((item) => item.roles?.length);
 
   return (
     <Box
@@ -41,14 +56,14 @@ function Sidebar() {
       <SidebarBrand />
       <Box component="nav" aria-label="Navegación principal">
         <List sx={{ px: 1 }}>
-          {visibleItems.map((item) => (
-            <ListItem key={item.key} disablePadding>
-              <ListItemButton component={NavLink} to={item.path} sx={navItemSx}>
-                <Typography variant="body2" component="span" sx={{ fontWeight: "inherit" }}>
-                  {item.label}
-                </Typography>
-              </ListItemButton>
-            </ListItem>
+          {openItems.map((item) => (
+            <NavItem key={item.key} item={item} />
+          ))}
+          {openItems.length > 0 && restrictedItems.length > 0 && (
+            <Divider component="li" sx={{ my: 1 }} />
+          )}
+          {restrictedItems.map((item) => (
+            <NavItem key={item.key} item={item} />
           ))}
         </List>
       </Box>
