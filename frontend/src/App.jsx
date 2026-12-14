@@ -18,6 +18,8 @@ import PasswordResetConfirmPage from "./login/PasswordResetConfirmPage";
 import RequireRole from "./auth/RequireRole";
 import CargaPage from "./carga/CargaPage";
 import { CARGA_CONFIG } from "./config/carga";
+import UsuariosPage from "./usuarios/UsuariosPage";
+import { USUARIOS_CONFIG } from "./config/usuarios";
 
 const allEntities = getAllEntities();
 const browsableEntities = allEntities.filter((entity) => entity.browser);
@@ -61,6 +63,17 @@ function App() {
                   fallback={<Navigate to={HOME_PATH} replace />}
                 >
                   <CargaPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path={USUARIOS_CONFIG.path}
+              element={
+                <RequireRole
+                  roles={USUARIOS_CONFIG.roles}
+                  fallback={<Navigate to={HOME_PATH} replace />}
+                >
+                  <UsuariosPage />
                 </RequireRole>
               }
             />
